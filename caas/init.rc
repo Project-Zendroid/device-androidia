@@ -390,6 +390,9 @@ on post-fs
 on boot
     write /sys/devices/pci0000\:00/0000\:00\:14.0/power/control auto
 
+# Update dm-verity state and set partition.*.verified properties.
+    verity_update_state
+
 on charger
     write /sys/devices/pci0000\:00/0000\:00\:14.0/power/control auto
 ##############################################################
