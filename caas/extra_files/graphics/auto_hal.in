@@ -11,19 +11,25 @@ case "$(cat /proc/fb)" in
                 setprop vendor.vulkan.set intel
                 ;;
 	*virtio*)
-                if [ "$(cat /sys/kernel/debug/dri/0/name |awk '{print $1}')" = "i915" ];then
-                        echo "sriov rendering"
-                        setprop vendor.egl.set mesa
-                        setprop vendor.vulkan.set intel
+                if [ -d "/sys/class/drm/card0/engine" ];then
+                       echo "sriov rendering"
+                       setprop vendor.egl.set mesa
+                       setprop vendor.vulkan.set intel
                 else
-                        if [ "$(cat /sys/kernel/debug/dri/0/virtio-gpu-features |grep virgl |awk '{print $3}')" = "no" ];then
-                                echo "angle rendering"
-                                setprop vendor.egl.set angle
-                                setprop vendor.vulkan.set pastel
-                        else
-                                echo "virtio rendering"
+                        if [ "$(cat /sys/kernel/debug/dri/0/name |awk '{print $1}')" = "i915" ];then
+                                echo "sriov rendering"
                                 setprop vendor.egl.set mesa
-                                setprop vendor.vulkan.set pastel
+                                setprop vendor.vulkan.set intel
+                        else
+                               if [ "$(cat /sys/kernel/debug/dri/0/virtio-gpu-features |grep virgl |awk '{print $3}')" = "no" ];then
+                                       echo "angle rendering"
+                                       setprop vendor.egl.set angle
+                                       setprop vendor.vulkan.set pastel
+                               else
+                                       echo "virtio rendering"
+                                       setprop vendor.egl.set mesa
+                                       setprop vendor.vulkan.set pastel
+                               fi
                         fi
                 fi
                 ;;
