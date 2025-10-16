@@ -66,7 +66,7 @@ usb-init: true
 usb-audio-init: false
 usb-otg-switch: true
 vndk: true
-public-libraries: true
+public-libraries: false
 device-specific: caas
 hdcpd: true
 treble: true
