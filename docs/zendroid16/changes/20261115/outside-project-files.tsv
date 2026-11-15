@@ -1,0 +1,22 @@
+path	ownership	bytes	sha256	suggested_handling
+CLAUDE.md	不属于任何已登记 repo 项目	3636	a0483b8d38b8cc5f469ecd1ca727a3a603f620e95714d6291071774026307ce8	G11 文档/工具 待归档
+DELL_LATITUDE_7350_DIAGNOSTIC_20261107.md	不属于任何已登记 repo 项目	17777	381085f0c770af377de7098a859a843def960961783a7981c9adb46d78af6969	G11 文档/工具 待归档
+DELL_LATITUDE_7350_PVHK4_VALIDATION_20261109.md	不属于任何已登记 repo 项目	16286	1159f1c7b70e37c671dc0c3c166178457075331f53c5ef674d8e88504650728d	G11 文档/工具 待归档
+DELL_LATITUDE_7350_SYSTEM_DIAGNOSTIC_20261114.md	不属于任何已登记 repo 项目	27690	cb34de1a9df926a4eb065f231f8b125d30f5fb73045dfdf9bc68f64053769451	G11 文档/工具 待归档
+HARDWARE-MATRIX.md	不属于任何已登记 repo 项目	1826	f2a387730096d5da2ba2a7b9b0988558f73d977ff8a30f589a131df99dedead9	G11 文档/工具 待归档
+M2-ROADMAP.md	不属于任何已登记 repo 项目	3353	c692bd605d722391a22bdd951df8cf9ed24b59235f40e436350be39a24a43389	G11 文档/工具 待归档
+ZBOOK_STUDIO_G9_V1_SERIOUS_BUGS_20261018.md	不属于任何已登记 repo 项目	16999	282f330b76e597c01f6006fd86cb616fc48dfb8c41779f34d1ce2cb07c2d9032	G11 文档/工具 待归档
+docs/audio/latitude7350-headset-jack.md	不属于任何已登记 repo 项目	15426	902d36901c4503bd2c1406478f934401fe8980df153ef13c3b7048d431ea25f3	G11 文档/工具 待归档
+docs/audio/latitude7350-mic-analysis.png	不属于任何已登记 repo 项目	230699	969740cba7b973cf82de192378ed3afa7f09052d2e03ce1672b647dfb8c6649d	G11 文档/工具 待归档
+hardware/intel/Android.bp	不属于任何已登记 repo 项目	31	6fd8cf8ec47fb85502f3dffbe57364f43ffcdac9a2fea62758bdb0eee62685ad	manifest copyfile 排除重复提交
+hardware/intel/audio/Android.bp	不属于任何已登记 repo 项目	31	6fd8cf8ec47fb85502f3dffbe57364f43ffcdac9a2fea62758bdb0eee62685ad	manifest copyfile 排除重复提交
+hardware/intel/audio/coe/Android.bp	不属于任何已登记 repo 项目	31	6fd8cf8ec47fb85502f3dffbe57364f43ffcdac9a2fea62758bdb0eee62685ad	manifest copyfile 排除重复提交
+lk_inc.mk	不属于任何已登记 repo 项目	652	083778590fe579ecc6b484cb6381c7b09649397bde9665c089d83e45774108d4	manifest copyfile 排除重复提交
+make_caas.sh	不属于任何已登记 repo 项目	7549	70828962483e4860f4dd13af3a81396693b75289a229754ecf969c92c15f686d	G11 文档/工具 待归档
+vendor/intel/audio/Android.bp	不属于任何已登记 repo 项目	31	6fd8cf8ec47fb85502f3dffbe57364f43ffcdac9a2fea62758bdb0eee62685ad	manifest copyfile 排除重复提交
+vendor/intel/fw/pvhk4/LICENCE.Intel	不属于任何已登记 repo 项目	52982	80169325f69cf8288ff225b590ca4bf2e8e2a15759076616fae0bfe2610427c9	G06 音频依赖 必须纳入版本管理
+vendor/intel/fw/pvhk4/PROVENANCE.json	不属于任何已登记 repo 项目	1605	6d9be5cbe188290adc7be5ed7c84e750b339af9da6d10afdd8c0eb31878b2eac	G06 音频依赖 必须纳入版本管理
+vendor/intel/fw/pvhk4/firmware/intel/sof-ace-tplg/sof-mtl-rt713-l0-rt1318-l1-rt1713-l3.tplg	不属于任何已登记 repo 项目	65586	ce6404a62c4abfce5443b6aa508084da2db96f6c5b997e269bcd7ae994042ba2	G06 音频依赖 必须纳入版本管理
+vendor/intel/fw/pvhk4/firmware/intel/sof-ipc4/mtl/sof-mtl.ri	不属于任何已登记 repo 项目	1002132	55a844c976c06ff6371ea81a44cab2558f0d607726888319b33a00ff59652197	G06 音频依赖 必须纳入版本管理
+vendor/intel/hardware/Android.bp	不属于任何已登记 repo 项目	31	6fd8cf8ec47fb85502f3dffbe57364f43ffcdac9a2fea62758bdb0eee62685ad	manifest copyfile 排除重复提交
+.repo/manifests/BM_BSP_2026_Q3_V2_A16.xml	manifest 管理仓库内未跟踪文件	158326	5ae588f9fcae280dd1dd2d223cc390d36ff52b18160d0c460bbd33a82ae1d685	G12 当前 manifest 必须归档

@@ -1,0 +1,637 @@
+repository	git_status_XY	path_in_repository	suggested_group	working_file_bytes	working_file_sha256
+device/intel/build	 M	core/definitions.mk	G09 UEFI 调试改动 暂缓	6819	3e01edab4f2f7a823d28e539fca6c8a100d90eae9d8c745401223d9199de9f65
+device/intel/mixins	 M	groups/device-specific/.gitignore	G04/G05 共同产品注册	298	03d7896a5891a0a7b7034380a391f737bb733b0d11e963a2f85a3a302731d2d0
+device/intel/mixins	 M	groups/kernel/AndroidBoard.mk	G06 模块打包 + G09 PAHOLE 按 hunk 拆分	16045	8176109aea98ebebb0707c9b73b0f2105c328a426307ca95d45c83a2e3f14948
+device/intel/mixins	 M	groups/kernel/gmin64/config-lts/linux-intel-lts2024/caas_diffconfig	G02 Trusty 配置	335	2229792740116052bbc445739dc9ee7409a61d75c666408777e6f1252c984acb
+device/intel/mixins	 M	groups/kernel/gmin64/config-lts/linux-intel-lts2024/x86_64_defconfig	G02 LTS2024 键盘	226068	5ed959435aa0a502cacd2fc7812ffb77065fdc05616d62523913d0e60f030aca
+device/intel/mixins	 M	valid_targets.spec	G04/G05 共同产品注册	40	27e84064f82fd41e44033c79fd1cbcc2280d67ea9f14e997270db21e2a1d6b4f
+device/intel/mixins	??	groups/audio/pvhk4/AndroidBoard.mk	G06 Dell SOF 音频配置	183	ebebc1586ec7a59399a4ae6f5044d01ba00d49b5c4126e08f1281a14000e3b9b
+device/intel/mixins	??	groups/audio/pvhk4/BoardConfig.mk	G06 Dell SOF 音频配置	983	54b68f0fd11eac8e2e0aeada0bd4a19fabdfec87c6f68ec0ec29b1187191e2db
+device/intel/mixins	??	groups/audio/pvhk4/README.md	G06 Dell SOF 音频配置	3570	8be8c39bc5a93bef468e7737379f6b89c20cb69870a2a7c6e024f56894a2d66f
+device/intel/mixins	??	groups/audio/pvhk4/auto_hal.in	G06 Dell SOF 音频配置	393	920ff11d51aec4d69ffb813da8e3d64c42d98302d116c3b9c3bc7fe030844427
+device/intel/mixins	??	groups/audio/pvhk4/common/AndroidBoard.mk	G06 Dell SOF 音频配置	863	a1129b7895a688e02c4b2d62f0b08fbd85f8c2eb84f3428e152f8f9270b932be
+device/intel/mixins	??	groups/audio/pvhk4/default/AndroidBoard.mk	G06 Dell SOF 音频配置	2934	b8d2fff69d98b135a4f5b710cd46e350ab96136fc4e2375c195d9060c695099e
+device/intel/mixins	??	groups/audio/pvhk4/default/effect/audio_effects.xml	G06 Dell SOF 音频配置	5832	61c6fe7cdd977c32b0014bdf1b07277b1cb7bebe1369b8907660fdee72d639a3
+device/intel/mixins	??	groups/audio/pvhk4/default/effect/audio_effects_config.xml	G06 Dell SOF 音频配置	8817	88941498691f5ab62df2b0282b40baa275220331cea5ecacc2d4c1892ddb1328
+device/intel/mixins	??	groups/audio/pvhk4/default/mixer_paths_0.xml	G06 Dell SOF 音频配置	941	4828c07625b0271ed955d8e5be0a134a56881f98b012d142877324be7a5e214d
+device/intel/mixins	??	groups/audio/pvhk4/default/mixer_paths_ehl.xml	G06 Dell SOF 音频配置	870	dc15935fc5e559208edd1ae3521d26d6f6e3173223a0392c971c51a0476b97fa
+device/intel/mixins	??	groups/audio/pvhk4/default/mixer_paths_usb.xml	G06 Dell SOF 音频配置	171	0a4b2593a057a2deb567a4e931b6e4e70556ce38efbeae0660718590702d3d23
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/AudioCriteria.txt	G06 Dell SOF 音频配置	491	2040de62519d33f54afe9df2f1b92630bcf93e4b7bfae6f45bd7b984db8bf930
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/AudioParameterFramework.xml	G06 Dell SOF 音频配置	684	428647debeef9ff333c5e50231293afbddd109c70fde9be89b4fb8095e85e96d
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/Settings/Audio/routing_defaulthda.pfw	G06 Dell SOF 音频配置	1103	f07308f8edda953c2119fe7f4e0d966349da4f8506b18ac92c8c7f14ae0a4c15
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/Settings/Audio/routing_hdmi.pfw	G06 Dell SOF 音频配置	536	1b0ee57db43e8b1e91229f66b68426642113f9bc51ad482523f2e5ee1c04ce96
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/Structure/Audio/AudioClass.xml	G06 Dell SOF 音频配置	306	dab99fa4840f41ef49f2748410823f1d7f870ab9bdf120248653542a22cace72
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/Structure/Audio/DefaultHDaudioSubsystem.xml	G06 Dell SOF 音频配置	2335	7ee87e8e6d9a3306011c09cf4e14087f52c30608fd878955806b97ffc1f1d032
+device/intel/mixins	??	groups/audio/pvhk4/default/parameter-framework/Structure/Audio/HdmiSubsystem.xml	G06 Dell SOF 音频配置	738	1cfb0803eb09ed23cd536c41a94c3949a59d0ccb52de4c42d86c1b0c718cfbd5
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/0001-Update-SCO-config-details.patch	G06 Dell SOF 音频配置	2593	490a3f839300f92a408e66ed6e1a522e1e7bd4a8c4942f3fbe0b22ebea36c50f
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/a2dp_audio_policy_configuration.xml	G06 Dell SOF 音频配置	2276	b635368bb25b5f0dea72558aa3a9a3ba9e43a92f6ba60c41151eefc60185bea6
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/a2dp_in_audio_policy_configuration_7_0.xml	G06 Dell SOF 音频配置	904	eb869ea59eaa9308b19ac03a727d9ca39004812a16811804d66655513966c5aa
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_configuration.xml	G06 Dell SOF 音频配置	7873	d7fad521221f65d5d95c16e62f81c352beee566c5b30ed483feb60daff87abb0
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_criteria.conf	G06 Dell SOF 音频配置	6245	958b78bed34ee20384ff740168b709b71fbc806d08430eff6c6ca1f178c69e0b
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_engine_configuration.xml	G06 Dell SOF 音频配置	977	bcf8e291b665c18364e279c8c8dd357a6fbbe3fef3217396ccbf5952c72180b5
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_engine_criteria.xml	G06 Dell SOF 音频配置	1947	86c528ccd70e39b3b0ddc42184e9efdd7bbff2f597bcb68da50522f35cca3a9f
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_engine_criterion_types.xml.in	G06 Dell SOF 音频配置	4179	94230c50d5e82259fcd5bf9143f3630b7a823ec3702dedca5655abf50d32c6ff
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_engine_product_strategies.xml	G06 Dell SOF 音频配置	6738	9c1b04e8405d440a81b8d03cf1f8d129edcecb231b249131836ec77721c61207
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/audio_policy_volumes.xml	G06 Dell SOF 音频配置	10431	e8fc7ad7a790a651cc380be67c3a0926987d813b4c3d6bcd8d97f84d10549b97
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/bluetooth_audio_policy_configuration_7_0.xml	G06 Dell SOF 音频配置	2099	6bebd0b3451f136b0de815b0e0053f57abc922ddc199161e4c31569e89377af1
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/default_volume_tables.xml	G06 Dell SOF 音频配置	2617	f8aa903be87bc9b611fbf286ac3a7e302d0a511b35514da78ab7c8eecc012663
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/fallback/audio_policy_configuration_generic.xml	G06 Dell SOF 音频配置	1688	5f476018b6596e9663aa0ee59216ed3c11ae2a01fbd8674fa5a56c8517c4e552
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/fallback/audio_policy_volumes.xml	G06 Dell SOF 音频配置	12678	0a0b75614bdf7507a3f694a219f90d8cd562221ef6f0994cc01cab2cd899be4e
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/fallback/default_volume_tables.xml	G06 Dell SOF 音频配置	5133	700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/fallback/primary_audio_policy_configuration.xml	G06 Dell SOF 音频配置	1292	8fda5f2a09ca1803ff14c95e14836e511caf4828a4c5bb34a3ab7b9349ebd1a9
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/fallback/r_submix_audio_policy_configuration.xml	G06 Dell SOF 音频配置	2105	44aa04e6a3fe674bf22e1e87fee602ca4d42e701740bf96f0101fe6c3b2abe09
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/r_submix_audio_policy_configuration.xml	G06 Dell SOF 音频配置	2105	cc0226c68d4121f46af5be1ca15828ce78257df20a09893513d04b5c31b11787
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/stub_audio_policy_configuration.xml	G06 Dell SOF 音频配置	1866	ea0c5daad974cf5f0c070015e051c81221a77931412258dfdc36b9726ca08576
+device/intel/mixins	??	groups/audio/pvhk4/default/policy/usb_audio_policy_configuration.xml	G06 Dell SOF 音频配置	2431	d8fe827db640b8aeffcb650f9f855f5f9a677d5a5bc6f4b51f53e789a695b3eb
+device/intel/mixins	??	groups/audio/pvhk4/default/route/audio_criteria.xml	G06 Dell SOF 音频配置	3513	14996b9287dabaf8fa2c71000d1fece8c6acac4c024c2c9f173a0c4bd9c0f257
+device/intel/mixins	??	groups/audio/pvhk4/default/route/audio_criterion_types.xml	G06 Dell SOF 音频配置	5159	2d81fa09588125cc08482d4e0dbe25d09a64193a4d7dddc58951b523b1a4e6cd
+device/intel/mixins	??	groups/audio/pvhk4/files.spec	G06 Dell SOF 音频配置	979	e42d5b5f7730fb7e4ec310e5955f1b8043bed2512b596106d205bec7c95865bd
+device/intel/mixins	??	groups/audio/pvhk4/filesystem_config/config.fs	G06 Dell SOF 音频配置	81	c8fbfcbbe12d40d5efe6df11bb03756ac9bf3fbdbe9c38b48803f69b5a397002
+device/intel/mixins	??	groups/audio/pvhk4/init.rc	G06 Dell SOF 音频配置	250	0fa7c5bf4e26234db95f074d983368201bce8da145cb208afe1db2f07890dbcc
+device/intel/mixins	??	groups/audio/pvhk4/load_sof_audio.sh	G06 Dell SOF 音频配置	1175	860e1b22e932717ef05c800c15a93016385721d2d25536ff08713a947ce36518
+device/intel/mixins	??	groups/audio/pvhk4/product.mk	G06 Dell SOF 音频配置	3395	d922b6e480872d18de8bc93e959ecc75fb1534bdcd7ef3ef2c93f1a6c325a7d2
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/AndroidBoard.mk	G06 Dell SOF 音频配置	6654	4505285ef04059bb6509d4a75f145d4514c438fc1413dfb2ed0b42be9a6b0ac7
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/ParameterFrameworkConfigurationPolicy.xml.in	G06 Dell SOF 音频配置	624	f1f70d7db7e43a1bef68ba943c9d16aee23b564320f5ecfb5c8fdb10e586b3d4
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/README.md	G06 Dell SOF 音频配置	517	82ef723963e40d5db2cae2d4d0261758c30282f1166cee07804deab2d5136bd1
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/PolicyConfigurableDomains.xml	G06 Dell SOF 音频配置	705306	ba35174f84ff3660b90427995571c951d5ee934833041fab73b34cf90a2e576f
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_input_source.pfw	G06 Dell SOF 音频配置	16924	64af0c2e9dc406dd9fe0390f9c7daf9c2ed02948c153a5662f4de976a9bf7178
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_accessibility.pfw	G06 Dell SOF 音频配置	17517	d8727d2865807bab7810257860fc1b90e1267af84870fcee3cb3b0a49d5eba34
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_dtmf.pfw	G06 Dell SOF 音频配置	17894	cd6262eccedd8efff726982aceeb3d09681e38ed4c58dd8fbf50fe8953d54738
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_enforced_audible.pfw	G06 Dell SOF 音频配置	10730	46f3aa1083fa77ae162b4fb7bcdc3a9c8951be59973ce1f086316a4b4ec659fe
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_media.pfw	G06 Dell SOF 音频配置	9621	94a20184e480d69c34e7fbc6d203f05132408344f7e58384e2f6bf6323937fda
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_phone.pfw	G06 Dell SOF 音频配置	13902	c84bb2ebae538f1076049bee61115a0064291ff9916425f05372bb216f59a387
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_rerouting.pfw	G06 Dell SOF 音频配置	8418	454a90b769e769d9d9b5402dfd426de1ab83355a450c3a0a64c91019d3b28567
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_sonification.pfw	G06 Dell SOF 音频配置	14943	a0097364cf7280df3aaa48f1a271c41dea0291a75eddf942b8b3076e2f7e7fff
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_sonification_respectful.pfw	G06 Dell SOF 音频配置	17379	f0991e31fe4c1a3dbe46b4c7591fa7b53d304367837b9a97d934951e6f345820
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/device_for_strategy_transmitted_through_speaker.pfw	G06 Dell SOF 音频配置	1087	3dd5eee2d12a8d58ee5aeae13b31ec807cb9eb749fe21d5bc5d8e40bda837fb1
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/strategy_for_stream.pfw	G06 Dell SOF 音频配置	1129	4f66634946e20e7e2af357e19d5b16f9b831c93c42c03c453358bea1f0db4b06
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/strategy_for_usage.pfw	G06 Dell SOF 音频配置	1979	811605e0380cdbe50146692059429447b279d6fd0bf5e2e0c65601c416b2e25d
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Settings/volumes.pfw	G06 Dell SOF 音频配置	1418	d5a971b2f7a9afbff4bb827df27bd4113089750f9274d7563a0dc5ac0a5c8297
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/SettingsNoInput/device_for_input_source.pfw	G06 Dell SOF 音频配置	6199	9c8ebde3eb7e1e3abde4fd6a3e59f55dca9a3c0cab9cfe4dcdb31c8395933f41
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/SettingsNoOutput/device_for_strategies.pfw	G06 Dell SOF 音频配置	5346	c504a9d9150e267094b4a1aab2a334063031a470c37a5200e35689e8cb6b09aa
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Structure/PolicyClass.xml	G06 Dell SOF 音频配置	253	4493a9aecd0b429f3955c59447fce4f6ce9ad0130d54704f69924f1f2cfad2f4
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Structure/PolicySubsystem-CommonTypes.xml	G06 Dell SOF 音频配置	10851	e6682a35b536c9dd0e9e2eb4662eee2a601b3bb785a936ccb34a6cada681c966
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/Structure/PolicySubsystem.xml	G06 Dell SOF 音频配置	9189	f57dc10e015cb7274d41d8648b92c7868e842ff225c293270a18da7545bcf3cc
+device/intel/mixins	??	groups/audio/pvhk4/reference_configurable_audio_policy/policy_criteria.txt	G06 Dell SOF 音频配置	1689	c3348f63c90be98f7907b93dd3cca9a820b631980d3e6a7e13343faf275b1a04
+device/intel/mixins	??	groups/audio/pvhk4/sepolicy/file_contexts	G06 Dell SOF 音频配置	66	877b9e04fd68633fb8ee57213c72186af00fc1063d06bd5f536cd373927363f6
+device/intel/mixins	??	groups/audio/pvhk4/stub/mixer_paths_0.xml	G06 Dell SOF 音频配置	59	a18f499624737d18bcc85324e0c41cfa8f0838b8197870ef32902487fb2b8b50
+device/intel/mixins	??	groups/audio/pvhk4/stub/policy/audio_policy_configuration.xml	G06 Dell SOF 音频配置	2968	a3a9167a28b629116491b924de7878d5896d14e5d684d44e037f53d6647313f7
+device/intel/mixins	??	groups/device-specific/hp_89c3/AndroidBoard.mk	G04 HP 独立产品	1954	6d29fca75cbc79bda500d248bef4e6daeafa0b073c3c9013182ee16f187f4f56
+device/intel/mixins	??	groups/device-specific/hp_89c3/BoardConfig.mk	G04 HP 独立产品	2662	5a288d5e378d98e14d006c69a81e2ab175e5772f399968defb5a29b7395467e3
+device/intel/mixins	??	groups/device-specific/hp_89c3/addon/debian/control	G04 HP 独立产品	163	cf7384c2d69446c81000f4e64221215e1714d7322dce898896cb3b2e67bc6efa
+device/intel/mixins	??	groups/device-specific/hp_89c3/android-removed-permissions.xml	G04 HP 独立产品	1112	4e5cc56493d2dfd3f4b5204f6f428767f612697a21cf2d236d678b09f3234b0c
+device/intel/mixins	??	groups/device-specific/hp_89c3/auto_switch_pt_usb_vms.sh	G04 HP 独立产品	530	6908c76cc87df777f4e38c5459f10a357d65d5cf9f5034c218709f667251457c
+device/intel/mixins	??	groups/device-specific/hp_89c3/bldr_utils.img	G04 HP 独立产品	31457280	dd81f93c8a685aab73db5c36b588c01a04f96dc9d0593abf7df0926eb6a414de
+device/intel/mixins	??	groups/device-specific/hp_89c3/caas.mk	G04 HP 独立产品	3713	65a83586ae787304adbb1e626ae361c7d15827a0b6ac009e138a1671570041cf
+device/intel/mixins	??	groups/device-specific/hp_89c3/cam_sharing/0001-Netlink-sync.patch	G04 HP 独立产品	5931	955b9c49cd5b8fc2cc35f71d2e0f026aba4abe2390300734aec142e4f76d5563
+device/intel/mixins	??	groups/device-specific/hp_89c3/cam_sharing/IntelCameraService	G04 HP 独立产品	849944	697dbafb44d567d07d816330f0af9a028c37c0048126e050587ea68392b094d6
+device/intel/mixins	??	groups/device-specific/hp_89c3/cam_sharing/virtualcamera.service	G04 HP 独立产品	391	a9991e3ee176fbb7befbec6b94af29201576a9a610690be07e084d0fd60dcbc0
+device/intel/mixins	??	groups/device-specific/hp_89c3/compatibility_matrix.xml	G04 HP 独立产品	205	7f4b6d6ae4488dbaef5999d0057f78c75849f8229da715ac72af474567f09486
+device/intel/mixins	??	groups/device-specific/hp_89c3/file_share.sh	G04 HP 独立产品	221	d0323919c5e070206cef0251d898b49bd74983bf451e5c048e960b8b48ca05db
+device/intel/mixins	??	groups/device-specific/hp_89c3/files.spec	G04 HP 独立产品	1677	567ee169ec29406d6515367525941fc0134ad5b38876e4b634c1142c4fae4ab6
+device/intel/mixins	??	groups/device-specific/hp_89c3/findall.py	G04 HP 独立产品	2921	f6fa75f6b00bce4161cba6928db7654cc62ee62a135da2f6ab62f5113cd0891e
+device/intel/mixins	??	groups/device-specific/hp_89c3/flash_cmd.sh	G04 HP 独立产品	2068	3ebce0352dd4f543bbb6e10ec0e29741e4a104fceee988464f63511835bf8d4c
+device/intel/mixins	??	groups/device-specific/hp_89c3/flashfiles.ini	G04 HP 独立产品	437	0aa75af0f444700f22239a4fd798026b6cdd76574954dd1ec2ae96308e100de1
+device/intel/mixins	??	groups/device-specific/hp_89c3/framework_compatibility_matrix.xml	G04 HP 独立产品	321	14f7f7b26517d323420240b1bc3ba2b91846de8003b58eb29821774fe3595a54
+device/intel/mixins	??	groups/device-specific/hp_89c3/framework_manifest.xml	G04 HP 独立产品	3977	328525dbbfdb3686bc8a020086699682a7b55d589e96dc17c56a224614d79070
+device/intel/mixins	??	groups/device-specific/hp_89c3/guest_pm_control	G04 HP 独立产品	7336	1b1f6984d7ba555b9a7cd756885a0cd94e12dc9b5f94f62f7c4b535c7ffb4a46
+device/intel/mixins	??	groups/device-specific/hp_89c3/init.avf.rc	G04 HP 独立产品	346	e81690de83ce042e92dc5a1bd2ce44b052c9abb519993a9084e7fc40143ddf7d
+device/intel/mixins	??	groups/device-specific/hp_89c3/init.rc	G04 HP 独立产品	1590	d0c58ebe06dead01dc2c31912ce91be7ff48ceb8e415f694df78d691bc8d9298
+device/intel/mixins	??	groups/device-specific/hp_89c3/init.recovery.rc	G04 HP 独立产品	38	98158188b345ea09e3e56096598579852cfdc6189e76737dc1466dc00841a123
+device/intel/mixins	??	groups/device-specific/hp_89c3/intel-thermal-conf.xml	G04 HP 独立产品	8765	4c400e33b47d2d547fc80bf3b17d1084bb9e66d06dab9d6326494468a5347287
+device/intel/mixins	??	groups/device-specific/hp_89c3/manifest.xml	G04 HP 独立产品	1312	10771d0b99a4c6aa953dce072feb9454ff26cc379a46ba1f6e1190da358ffe0c
+device/intel/mixins	??	groups/device-specific/hp_89c3/option.spec	G04 HP 独立产品	96	bb573b2c515a56eceeeba814e9ac53d0b38e7f6ce4245e351870850eb146f965
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/core/res/res/values/config.xml	G04 HP 独立产品	9679	ea7fcf08db8895c0766915803f59ee92c8309b70b607214269548a1405dcff64
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/core/res/res/values/strings.xml	G04 HP 独立产品	219	a7415d906886ebc7721c33b7947a1451d49f9e5af4c4dafba67df4397b4ddc6c
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/core/res/res/values/symbols.xml	G04 HP 独立产品	81	3969ae66e7179530c1990229968338e9c9e83b29055a9c5fc81bea95802182ac
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/core/res/res/xml/power_profile.xml	G04 HP 独立产品	9184	6e5bef269f081ebeed282f42b0ff18f499c18776967f711860b31a23f43322ff
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml	G04 HP 独立产品	1163	dd25fb176f213fd31411f531e90004263e07e0c54233f8a86159fc50507da7a8
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/frameworks/base/packages/SystemUI/res/values/config.xml	G04 HP 独立产品	1210	1fb479059a43e2957ad343b452272cf56f375d7aa83d23e066548b7e3e034aec
+device/intel/mixins	??	groups/device-specific/hp_89c3/overlay/packages/apps/Bluetooth/res/values/config.xml	G04 HP 独立产品	1314	0ae3b37207d682a7450a660d78d5277c9f0181fdbecd3f8e0e222854d310acfd
+device/intel/mixins	??	groups/device-specific/hp_89c3/permissions/caas_feature_overrides.xml	G04 HP 独立产品	203	7f2e391c30ae7aa041024221065d886e17640bf59f6ad1f174f49822b924679b
+device/intel/mixins	??	groups/device-specific/hp_89c3/product.mk	G04 HP 独立产品	5200	e7cd6f72a9c9dbdb206297db20a6967b088ff6c0492741c29579e1ab068f130a
+device/intel/mixins	??	groups/device-specific/hp_89c3/reset_usb.sh	G04 HP 独立产品	204	1a7c6a0eb102bb9bcda1e74f60884e6a8fc3545873d0e8db7dfc1279ed2511b9
+device/intel/mixins	??	groups/device-specific/hp_89c3/setup_audio_host.sh	G04 HP 独立产品	1195	e2081c0295a2d8d2169ded1ecabc8d3df02953a8c3576df7ee52a1e5412464a7
+device/intel/mixins	??	groups/device-specific/hp_89c3/sof_audio/configure_sof.sh	G04 HP 独立产品	2116	5d8f8be66a953c024ca0eaf122735c1570648654286474ebe413b52904567c44
+device/intel/mixins	??	groups/device-specific/hp_89c3/system.prop	G04 HP 独立产品	1504	e11d4b302701c81c32825c3b35b850de4784166c969bf05dda4f7697a70079a3
+device/intel/mixins	??	groups/device-specific/hp_89c3/thermald.service	G04 HP 独立产品	305	87dbef8c3e950ea5ad8adb0a5c3b00ad56c0c22d7bbef9aa9e6c378a58408a7a
+device/intel/mixins	??	groups/device-specific/hp_89c3/ueventd.rc	G04 HP 独立产品	208	61daec93f13efb1c77f72bfa43dc90f1eda5ff6420d2d27dd2ce6507dafb5d4d
+device/intel/mixins	??	groups/device-specific/hp_89c3/wakeup.py	G04 HP 独立产品	1021	417bd21d2ddd354363308b70d014051ebe96fb7b22b93646561dd034cd2fd697
+device/intel/mixins	??	groups/device-specific/pvhk4/AndroidBoard.mk	G05 Dell 独立产品 或 G06 固件打包	2289	ea7aa7fb3ec2f1aa0f57a7d0698fe0a26ebdb9907a386123c9e8c02770550d59
+device/intel/mixins	??	groups/device-specific/pvhk4/BoardConfig.mk	G05 Dell 独立产品 或 G06 固件打包	2662	5a288d5e378d98e14d006c69a81e2ab175e5772f399968defb5a29b7395467e3
+device/intel/mixins	??	groups/device-specific/pvhk4/addon/debian/control	G05 Dell 独立产品 或 G06 固件打包	163	cf7384c2d69446c81000f4e64221215e1714d7322dce898896cb3b2e67bc6efa
+device/intel/mixins	??	groups/device-specific/pvhk4/android-removed-permissions.xml	G05 Dell 独立产品 或 G06 固件打包	1112	4e5cc56493d2dfd3f4b5204f6f428767f612697a21cf2d236d678b09f3234b0c
+device/intel/mixins	??	groups/device-specific/pvhk4/auto_switch_pt_usb_vms.sh	G05 Dell 独立产品 或 G06 固件打包	530	6908c76cc87df777f4e38c5459f10a357d65d5cf9f5034c218709f667251457c
+device/intel/mixins	??	groups/device-specific/pvhk4/bldr_utils.img	G05 Dell 独立产品 或 G06 固件打包	31457280	dd81f93c8a685aab73db5c36b588c01a04f96dc9d0593abf7df0926eb6a414de
+device/intel/mixins	??	groups/device-specific/pvhk4/caas.mk	G05 Dell 独立产品 或 G06 固件打包	3693	024f40cc42b00df49bb01779952c5e8ebc6b4be4236a1e4e3f5107e8c5003132
+device/intel/mixins	??	groups/device-specific/pvhk4/cam_sharing/0001-Netlink-sync.patch	G05 Dell 独立产品 或 G06 固件打包	5931	955b9c49cd5b8fc2cc35f71d2e0f026aba4abe2390300734aec142e4f76d5563
+device/intel/mixins	??	groups/device-specific/pvhk4/cam_sharing/IntelCameraService	G05 Dell 独立产品 或 G06 固件打包	849944	697dbafb44d567d07d816330f0af9a028c37c0048126e050587ea68392b094d6
+device/intel/mixins	??	groups/device-specific/pvhk4/cam_sharing/virtualcamera.service	G05 Dell 独立产品 或 G06 固件打包	391	a9991e3ee176fbb7befbec6b94af29201576a9a610690be07e084d0fd60dcbc0
+device/intel/mixins	??	groups/device-specific/pvhk4/compatibility_matrix.xml	G05 Dell 独立产品 或 G06 固件打包	205	7f4b6d6ae4488dbaef5999d0057f78c75849f8229da715ac72af474567f09486
+device/intel/mixins	??	groups/device-specific/pvhk4/file_share.sh	G05 Dell 独立产品 或 G06 固件打包	221	d0323919c5e070206cef0251d898b49bd74983bf451e5c048e960b8b48ca05db
+device/intel/mixins	??	groups/device-specific/pvhk4/files.spec	G05 Dell 独立产品 或 G06 固件打包	1742	3d11a7a9f11546e8644692dfb4c65a55b9a516745f1683340c2d412ccf12d48c
+device/intel/mixins	??	groups/device-specific/pvhk4/findall.py	G05 Dell 独立产品 或 G06 固件打包	2921	f6fa75f6b00bce4161cba6928db7654cc62ee62a135da2f6ab62f5113cd0891e
+device/intel/mixins	??	groups/device-specific/pvhk4/flash_cmd.sh	G05 Dell 独立产品 或 G06 固件打包	2068	3ebce0352dd4f543bbb6e10ec0e29741e4a104fceee988464f63511835bf8d4c
+device/intel/mixins	??	groups/device-specific/pvhk4/flashfiles.ini	G05 Dell 独立产品 或 G06 固件打包	437	0aa75af0f444700f22239a4fd798026b6cdd76574954dd1ec2ae96308e100de1
+device/intel/mixins	??	groups/device-specific/pvhk4/framework_compatibility_matrix.xml	G05 Dell 独立产品 或 G06 固件打包	321	14f7f7b26517d323420240b1bc3ba2b91846de8003b58eb29821774fe3595a54
+device/intel/mixins	??	groups/device-specific/pvhk4/framework_manifest.xml	G05 Dell 独立产品 或 G06 固件打包	3977	328525dbbfdb3686bc8a020086699682a7b55d589e96dc17c56a224614d79070
+device/intel/mixins	??	groups/device-specific/pvhk4/guest_pm_control	G05 Dell 独立产品 或 G06 固件打包	7336	1b1f6984d7ba555b9a7cd756885a0cd94e12dc9b5f94f62f7c4b535c7ffb4a46
+device/intel/mixins	??	groups/device-specific/pvhk4/init.avf.rc	G05 Dell 独立产品 或 G06 固件打包	346	e81690de83ce042e92dc5a1bd2ce44b052c9abb519993a9084e7fc40143ddf7d
+device/intel/mixins	??	groups/device-specific/pvhk4/init.rc	G05 Dell 独立产品 或 G06 固件打包	1590	d0c58ebe06dead01dc2c31912ce91be7ff48ceb8e415f694df78d691bc8d9298
+device/intel/mixins	??	groups/device-specific/pvhk4/init.recovery.rc	G05 Dell 独立产品 或 G06 固件打包	38	98158188b345ea09e3e56096598579852cfdc6189e76737dc1466dc00841a123
+device/intel/mixins	??	groups/device-specific/pvhk4/intel-thermal-conf.xml	G05 Dell 独立产品 或 G06 固件打包	8765	4c400e33b47d2d547fc80bf3b17d1084bb9e66d06dab9d6326494468a5347287
+device/intel/mixins	??	groups/device-specific/pvhk4/manifest.xml	G05 Dell 独立产品 或 G06 固件打包	1312	10771d0b99a4c6aa953dce072feb9454ff26cc379a46ba1f6e1190da358ffe0c
+device/intel/mixins	??	groups/device-specific/pvhk4/option.spec	G05 Dell 独立产品 或 G06 固件打包	94	4f363dc5e3a46bd10952d059d6fc7782eedbcc173c3bba0fedb63a1602ba2207
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/core/res/res/values/config.xml	G05 Dell 独立产品 或 G06 固件打包	9679	ea7fcf08db8895c0766915803f59ee92c8309b70b607214269548a1405dcff64
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/core/res/res/values/strings.xml	G05 Dell 独立产品 或 G06 固件打包	219	a7415d906886ebc7721c33b7947a1451d49f9e5af4c4dafba67df4397b4ddc6c
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/core/res/res/values/symbols.xml	G05 Dell 独立产品 或 G06 固件打包	81	3969ae66e7179530c1990229968338e9c9e83b29055a9c5fc81bea95802182ac
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/core/res/res/xml/power_profile.xml	G05 Dell 独立产品 或 G06 固件打包	9184	6e5bef269f081ebeed282f42b0ff18f499c18776967f711860b31a23f43322ff
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml	G05 Dell 独立产品 或 G06 固件打包	1163	dd25fb176f213fd31411f531e90004263e07e0c54233f8a86159fc50507da7a8
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/frameworks/base/packages/SystemUI/res/values/config.xml	G05 Dell 独立产品 或 G06 固件打包	1210	1fb479059a43e2957ad343b452272cf56f375d7aa83d23e066548b7e3e034aec
+device/intel/mixins	??	groups/device-specific/pvhk4/overlay/packages/apps/Bluetooth/res/values/config.xml	G05 Dell 独立产品 或 G06 固件打包	1314	0ae3b37207d682a7450a660d78d5277c9f0181fdbecd3f8e0e222854d310acfd
+device/intel/mixins	??	groups/device-specific/pvhk4/permissions/caas_feature_overrides.xml	G05 Dell 独立产品 或 G06 固件打包	203	7f2e391c30ae7aa041024221065d886e17640bf59f6ad1f174f49822b924679b
+device/intel/mixins	??	groups/device-specific/pvhk4/product.mk	G05 Dell 独立产品 或 G06 固件打包	5327	e0889ebb5ec1f1d6f8b09e79578081b185f83adb4452ee827725358d26d3df49
+device/intel/mixins	??	groups/device-specific/pvhk4/pvhk4_diffconfig	G05 Dell 独立产品 或 G06 固件打包	695	cd04241eece7d5a8bb674b8a22ab3bafbb22b569519cdb406cf59019c2690cd3
+device/intel/mixins	??	groups/device-specific/pvhk4/reset_usb.sh	G05 Dell 独立产品 或 G06 固件打包	204	1a7c6a0eb102bb9bcda1e74f60884e6a8fc3545873d0e8db7dfc1279ed2511b9
+device/intel/mixins	??	groups/device-specific/pvhk4/setup_audio_host.sh	G05 Dell 独立产品 或 G06 固件打包	1195	e2081c0295a2d8d2169ded1ecabc8d3df02953a8c3576df7ee52a1e5412464a7
+device/intel/mixins	??	groups/device-specific/pvhk4/sof_audio/configure_sof.sh	G05 Dell 独立产品 或 G06 固件打包	2116	5d8f8be66a953c024ca0eaf122735c1570648654286474ebe413b52904567c44
+device/intel/mixins	??	groups/device-specific/pvhk4/system.prop	G05 Dell 独立产品 或 G06 固件打包	1504	e11d4b302701c81c32825c3b35b850de4784166c969bf05dda4f7697a70079a3
+device/intel/mixins	??	groups/device-specific/pvhk4/thermald.service	G05 Dell 独立产品 或 G06 固件打包	305	87dbef8c3e950ea5ad8adb0a5c3b00ad56c0c22d7bbef9aa9e6c378a58408a7a
+device/intel/mixins	??	groups/device-specific/pvhk4/ueventd.rc	G05 Dell 独立产品 或 G06 固件打包	208	61daec93f13efb1c77f72bfa43dc90f1eda5ff6420d2d27dd2ce6507dafb5d4d
+device/intel/mixins	??	groups/device-specific/pvhk4/wakeup.py	G05 Dell 独立产品 或 G06 固件打包	1021	417bd21d2ddd354363308b70d014051ebe96fb7b22b93646561dd034cd2fd697
+device/intel/project-celadon	 M	.gitignore	G04/G05 共同产品注册	264	70c7426fcc9901819cdb991e11a2a5eb0391a8302e9a58ec2a7fbd4cb0079b88
+device/intel/project-celadon	 M	caas/AndroidBoard.mk	G03 caas 配置及生成结果	40870	e4f229f4886eea5c53b40f750f7660057663e9534adb73470c7de0ff11015838
+device/intel/project-celadon	 M	caas/BoardConfig.mk	G03 caas 配置及生成结果	31023	79d410ffc414cdb5063933b4999e26400e9115e06ab97fc0823d0cd32caa2626
+device/intel/project-celadon	 M	caas/audio/default/policy/audio_policy_configuration.xml	G03 caas 配置及生成结果	7873	d7fad521221f65d5d95c16e62f81c352beee566c5b30ed483feb60daff87abb0
+device/intel/project-celadon	 D	caas/audio/default/policy/hdmi_audio_policy_configuration.xml	G03 caas 配置及生成结果		
+device/intel/project-celadon	 M	caas/caas.mk	G03 caas 配置及生成结果	3498	cf0b565e62f61206a719269865b19be0f7dc762c1029de714719ff6933c2d6cf
+device/intel/project-celadon	 M	caas/compatibility_matrix.xml	G03 caas 配置及生成结果	205	7f4b6d6ae4488dbaef5999d0057f78c75849f8229da715ac72af474567f09486
+device/intel/project-celadon	 D	caas/config-lts/linux-intel-lts2021/caas_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/linux-intel-lts2021/debug_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/linux-intel-lts2021/x86_64_defconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2021-chromium/caas_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2021-chromium/debug_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2021-chromium/x86_64_defconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2022-chromium/caas_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2022-chromium/debug_diffconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 D	caas/config-lts/lts2022-chromium/x86_64_defconfig	G03 caas 配置及生成结果		
+device/intel/project-celadon	 M	caas/device.mk	G03 caas 配置及生成结果	39925	b9e04290e5728da3d3d16c30ac022a8d1b4de4f4c9d39b6f3cb1ce543065b24d
+device/intel/project-celadon	 M	caas/extra_files/codec2/media_codecs_intel_c2_video.xml	G03 caas 配置及生成结果	7075	abfa4a299bafc3947244af89d87a575c04a4ad3f2469be1b02977cb4da605f55
+device/intel/project-celadon	 M	caas/extra_files/codec2/media_codecs_performance_c2_adl.xml	G03 caas 配置及生成结果	9663	3b77fd16750a12113c6dcdecff571f5b0a2c7488b8ff9b8ad9f6fae3c68d232b
+device/intel/project-celadon	 M	caas/extra_files/codec2/mfx_c2_store.conf	G03 caas 配置及生成结果	413	17bb431b2f72d18b62d82dfd3da07f18ac0821501093bb7e7e032619d5833ea7
+device/intel/project-celadon	 M	caas/extra_files/debug-crashlogd/init.crashlogd.rc	G03 caas 配置及生成结果	2159	50603105914d0fad9e49f0f6b3c4edd2ec494c00f62f9c899e63422734e719a7
+device/intel/project-celadon	 M	caas/extra_files/firststage-mount/config.asl	G03 caas 配置及生成结果	1934	a08ed9627962f30d06c6c0139dbf12111282d6949d7f64aff532aa6712c5a51a
+device/intel/project-celadon	 M	caas/extra_files/graphics/auto_hal.in	G03 caas 配置及生成结果	1559	06bfba59da486da75fb74a43605c5414e07ce3ef3457eb37871ea6d2b22da4bd
+device/intel/project-celadon	 M	caas/extra_files/media/auto_hal.in	G03 caas 配置及生成结果	531	471af598ef6322384cf7d4b979d2a5146664ee83059a957c95cf5535a91a8e3e
+device/intel/project-celadon	 M	caas/extra_files/public-libraries/public.libraries.txt	G03 caas 配置及生成结果	117	bf724c48d22a1ff10e79d1fdc1111601692ab9dd76d0133860b2dca3cf4131ea
+device/intel/project-celadon	 M	caas/extra_files/usb-otg-switch/usb_otg_switch.sh	G03 caas 配置及生成结果	1108	e73ca5905814726c0d0aed352243ebf8416d3d60dc6fd426b4f81c3ceddd6d4b
+device/intel/project-celadon	 M	caas/flashfiles.ini	G03 caas 配置及生成结果	9870	b8b932acbde3544d1b1ec8484fd3bf9f3a45a0bd0c65d6189f7c0a18ea842be5
+device/intel/project-celadon	 M	caas/framework_manifest.xml	G03 caas 配置及生成结果	3871	d8a32c80cf18b1f65f4cbbcf022d2b85ca5e63898a6cc581d37bc3460e838fc1
+device/intel/project-celadon	 M	caas/fstab	G03 caas 配置及生成结果	5013	0c6f1553a7fc35c0ce351381c7f5bc569c177f9565e618beb9b4c9d9228576cd
+device/intel/project-celadon	 M	caas/fstab.recovery	G03 caas 配置及生成结果	4496	6ff7a23c5dee27a2eec8e3de2310d4f2943e2c1f11586607acc4cf104f4df1aa
+device/intel/project-celadon	 M	caas/gpt.ini	G03 caas 配置及生成结果	3096	32f6626a07257744300415a07cdf3311e339b2c912c021dae0bbc1f2f1178a39
+device/intel/project-celadon	 M	caas/init.rc	G03 caas 配置及生成结果	33472	8eb243d606833ef891d40a2ffccf84ede3bb050f1136f79fd8aee1e13ead444f
+device/intel/project-celadon	 M	caas/init.recovery.rc	G03 caas 配置及生成结果	5011	96bdcbbb7875b26b3abb910283e3f6c9da948b92a340ea6c07d0df79d176e5d5
+device/intel/project-celadon	 M	caas/intel-thermal-conf.xml	G03 caas 配置及生成结果	8765	4c400e33b47d2d547fc80bf3b17d1084bb9e66d06dab9d6326494468a5347287
+device/intel/project-celadon	 M	caas/manifest.xml	G03 caas 配置及生成结果	1209	efe613619886de1e929447f6844404b314d1c41635937a9f37882ba8f526b735
+device/intel/project-celadon	 M	caas/mixins.spec	G03 caas 配置及生成结果	3745	bf48dc31451a6f3323559f5b3e04a23ec4aa56878b4283fc47f99cbb7886ea2d
+device/intel/project-celadon	 M	caas/overlay/frameworks/base/core/res/res/values/config.xml	G03 caas 配置及生成结果	9679	ea7fcf08db8895c0766915803f59ee92c8309b70b607214269548a1405dcff64
+device/intel/project-celadon	 M	caas/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml	G03 caas 配置及生成结果	1163	dd25fb176f213fd31411f531e90004263e07e0c54233f8a86159fc50507da7a8
+device/intel/project-celadon	 M	caas/system.prop	G03 caas 配置及生成结果	1498	8944b263c718588c6fdfe7af75cc601d8667988d0e170f024dc612961e987d0a
+device/intel/project-celadon	 M	caas/ueventd.rc	G03 caas 配置及生成结果	3711	127e26d485d88a4490d48f8b3eef9d1716489635730ab19d71b4d456a035fa48
+device/intel/project-celadon	??	caas/audio/default/effect/audio_effects_config.xml	G03 caas 配置及生成结果	8817	88941498691f5ab62df2b0282b40baa275220331cea5ecacc2d4c1892ddb1328
+device/intel/project-celadon	??	caas/audio/default/policy/0001-Update-SCO-config-details.patch	G03 caas 配置及生成结果	2593	490a3f839300f92a408e66ed6e1a522e1e7bd4a8c4942f3fbe0b22ebea36c50f
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/aaos_diffconfig	G03 caas 配置及生成结果	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/caas_diffconfig	G03 caas 配置及生成结果	27	fbe29bde876f5d39a397615f30365ec6bca8c7f552ec0ffd51dbd53f06421ba9
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/debug_diffconfig	G03 caas 配置及生成结果	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/qnx_diffconfig	G03 caas 配置及生成结果	79	24a563120ca10fd4baa9ce4c704eaeba9fda61bf14ef88c4dfdb0b105909a20f
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/virt_diffconfig	G03 caas 配置及生成结果	847	dbf0052ea67a4230fce122e9c03e481b37f94ac40144039ad42da21251a43843
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2023/x86_64_defconfig	G03 caas 配置及生成结果	216393	f02108470791d0de254f5b6a1f43562347dee7ebbdb91759c742bb94aa3e1a87
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/aaos_diffconfig	G03 caas 配置及生成结果	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/avf_disable_diffconfig	G03 caas 配置及生成结果	665	5dec217ab6e54913453808b61e453e879214fa7ba523e5365bad1a1d330661c9
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/caas_diffconfig	G03 caas 配置及生成结果	324	ef00b1b848dfe92696a5a773cc1a852e9c7f7e19398532a30dc963a4fb627d56
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/debug_diffconfig	G03 caas 配置及生成结果	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/virt_diffconfig	G03 caas 配置及生成结果	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	caas/config-lts/linux-intel-lts2024/x86_64_defconfig	G03 caas 配置及生成结果	226068	5ed959435aa0a502cacd2fc7812ffb77065fdc05616d62523913d0e60f030aca
+device/intel/project-celadon	??	caas/config-lts/lts2023-chromium/caas_diffconfig	G03 caas 配置及生成结果	362	bd8a9848025c77204521b80732335c6e8e035dfa345d88b9e5790dce68f80ad3
+device/intel/project-celadon	??	caas/config-lts/lts2023-chromium/debug_diffconfig	G03 caas 配置及生成结果	2480	83c0aaf40a7858f44ffcef461a13de442719ee7e19d4b7051efe9677f0cd69e7
+device/intel/project-celadon	??	caas/config-lts/lts2023-chromium/virt_diffconfig	G03 caas 配置及生成结果	698	26f658fa68c2b9a58e295a16b03600d210390cab232a8ff0a737b0b88e0dc9d0
+device/intel/project-celadon	??	caas/config-lts/lts2023-chromium/x86_64_defconfig	G03 caas 配置及生成结果	216516	125fbefd1a5d84cdddc23c37d8a697870b70bdb4c3b0991d785e1b1121256486
+device/intel/project-celadon	??	caas/config-lts/lts2024-android/aaos_diffconfig	G03 caas 配置及生成结果	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	caas/config-lts/lts2024-android/caas_diffconfig	G03 caas 配置及生成结果	330	b5f36f2615e6975c4cface0d85d06d77aa8e2c7e4096f931678431a8942ac07e
+device/intel/project-celadon	??	caas/config-lts/lts2024-android/debug_diffconfig	G03 caas 配置及生成结果	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	caas/config-lts/lts2024-android/virt_diffconfig	G03 caas 配置及生成结果	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	caas/config-lts/lts2024-android/x86_64_defconfig	G03 caas 配置及生成结果	222785	70a98bfba0da774191d7cc62701a89ea89e65dc18ea61475846071cc9836363b
+device/intel/project-celadon	??	caas/extra_files/bluetooth/android.hardware.telephony.automotive.xml	G03 caas 配置及生成结果	858	d23a6632728e60d2659c04fc1da6f53955a0bf1138739cd349ed39d0aa15b26f
+device/intel/project-celadon	??	caas/extra_files/camera-ext/media_profiles_V1_0.xml	G03 caas 配置及生成结果	62137	e4116708c1691a2e90926e4ec94b0180173104a93af90cea21309a825602427e
+device/intel/project-celadon	??	caas/extra_files/codec2/auto_hal.in	G03 caas 配置及生成结果	1430	ef4ce9e316fc9fdbc17eabbb38b48ea66407b5d2e14617a6d3cf21a69f88b1c8
+device/intel/project-celadon	??	caas/extra_files/codec2/media_codecs.xml	G03 caas 配置及生成结果	751	30644103852a95277fd849295a63df04c05fe90febe24535ce3e4016626f7e11
+device/intel/project-celadon	??	caas/extra_files/codec2/media_codecs_c2_gen12.xml	G03 caas 配置及生成结果	8339	9ddc3448d145699ec54e0dc015174bc75b951121c9d60dcde21131c0c87ca3fa
+device/intel/project-celadon	??	caas/extra_files/codec2/media_codecs_gen13.xml	G03 caas 配置及生成结果	757	3e6615ac6b064a732cb00fe09fcac7a79f780db69df3d975610d137a24c77a7d
+device/intel/project-celadon	??	caas/extra_files/codec2/media_codecs_intel_c2_video_gen13.xml	G03 caas 配置及生成结果	7016	b17bd8d382a05e51e9a0dabb5770f52dc3016e71ec29256bbf16118a126be6df
+device/intel/project-celadon	??	caas/extra_files/codec2/media_profiles_1080p.xml	G03 caas 配置及生成结果	62139	473012686880753429bb39fd7408d0a0a801f735a649de00df1ed7bc2d480a02
+device/intel/project-celadon	??	caas/extra_files/codec2/media_profiles_caas.xml	G03 caas 配置及生成结果	18661	cb93137a069a3d8ba2b73abf99cf161ebad91784de3bbaab0e482a868f0f4181
+device/intel/project-celadon	??	caas/extra_files/codec2/mfx_c2_store_gen13.conf	G03 caas 配置及生成结果	462	edcd70429e5cffa579da7082c89174ad061d6343d87427b927674c9104c8b365
+device/intel/project-celadon	??	caas/extra_files/graphics/intel.icd	G03 caas 配置及生成结果	26	1be8086915680f33757880f1440a01369a2a14c9ef02fbe1a74306dfba882fea
+device/intel/project-celadon	??	caas/extra_files/media/igfx_user_feature_next.txt	G03 caas 配置及生成结果	85	ba7d32e086f215b01da41581b55abe755e9bf8e623be81c1c5ab4809dcbe7ee6
+device/intel/project-celadon	??	caas/extra_files/power/android_pm_tune.sh	G03 caas 配置及生成结果	284	ea44c4dbe6f557ff4f7222386fe62f2344b4d2666b59443e6c4c33d08b9d50f4
+device/intel/project-celadon	??	caas/extra_files/tee/load_trusty_modules.in	G03 caas 配置及生成结果	509	7974d9af68a1b01d0028fc4ecb7041e6c03008f112fa8bdcca2c161331bdb625
+device/intel/project-celadon	??	caas/extra_files/tee/trusty_project-celadon.mk	G03 caas 配置及生成结果	2064	8a558f7e2fd44c4717460db57cfcc2dd4930e2fe7d63e4e98cbd6e86005596b1
+device/intel/project-celadon	??	caas/extra_files/wlan/load_iwl_modules.sh	G03 caas 配置及生成结果	287	9735ec0d491f5b85a78d42672818586efde4af07dc7c594be19eb4d393a2947a
+device/intel/project-celadon	??	caas/framework_compatibility_matrix.xml	G03 caas 配置及生成结果	321	14f7f7b26517d323420240b1bc3ba2b91846de8003b58eb29821774fe3595a54
+device/intel/project-celadon	??	caas/init.avf.rc	G03 caas 配置及生成结果	346	e81690de83ce042e92dc5a1bd2ce44b052c9abb519993a9084e7fc40143ddf7d
+device/intel/project-celadon	??	hp_89c3/AndroidBoard.mk	G04 HP 生成产品 含共享配置	40873	dd72ee4e5640ab882da5728f9ba7c7fdc02ea0e7d065fafc70063c8f6e804250
+device/intel/project-celadon	??	hp_89c3/AndroidProducts.mk	G04 HP 生成产品 含共享配置	706	2b27a6a35aa667d9b8cdd9c9168bd6e4b33534a87adb8a07627e5395f5fce643
+device/intel/project-celadon	??	hp_89c3/BoardConfig.mk	G04 HP 生成产品 含共享配置	31026	8e39ccff82cb416fd203faee10c6bb4f26351a9de12cad4e11ad1bf01686af48
+device/intel/project-celadon	??	hp_89c3/acpi/dummy.dtb	G04 HP 生成产品 含共享配置	36	af5f75fbf56353d1bbff22a2b88e155b76f8be7c22bf455b1fc27260a06f44ab
+device/intel/project-celadon	??	hp_89c3/android-removed-permissions.xml	G04 HP 生成产品 含共享配置	1112	4e5cc56493d2dfd3f4b5204f6f428767f612697a21cf2d236d678b09f3234b0c
+device/intel/project-celadon	??	hp_89c3/audio/AndroidBoard.mk	G04 HP 生成产品 含共享配置	863	a1129b7895a688e02c4b2d62f0b08fbd85f8c2eb84f3428e152f8f9270b932be
+device/intel/project-celadon	??	hp_89c3/audio/default/AndroidBoard.mk	G04 HP 生成产品 含共享配置	2934	b8d2fff69d98b135a4f5b710cd46e350ab96136fc4e2375c195d9060c695099e
+device/intel/project-celadon	??	hp_89c3/audio/default/effect/audio_effects.xml	G04 HP 生成产品 含共享配置	5832	61c6fe7cdd977c32b0014bdf1b07277b1cb7bebe1369b8907660fdee72d639a3
+device/intel/project-celadon	??	hp_89c3/audio/default/effect/audio_effects_config.xml	G04 HP 生成产品 含共享配置	8817	88941498691f5ab62df2b0282b40baa275220331cea5ecacc2d4c1892ddb1328
+device/intel/project-celadon	??	hp_89c3/audio/default/mixer_paths_0.xml	G04 HP 生成产品 含共享配置	987	0c01d043bba7b29530071dfdefa34744eaeaabc9e3c11be02800dc0b73f96c45
+device/intel/project-celadon	??	hp_89c3/audio/default/mixer_paths_ehl.xml	G04 HP 生成产品 含共享配置	870	dc15935fc5e559208edd1ae3521d26d6f6e3173223a0392c971c51a0476b97fa
+device/intel/project-celadon	??	hp_89c3/audio/default/mixer_paths_usb.xml	G04 HP 生成产品 含共享配置	171	0a4b2593a057a2deb567a4e931b6e4e70556ce38efbeae0660718590702d3d23
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/AudioCriteria.txt	G04 HP 生成产品 含共享配置	491	2040de62519d33f54afe9df2f1b92630bcf93e4b7bfae6f45bd7b984db8bf930
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/AudioParameterFramework.xml	G04 HP 生成产品 含共享配置	684	428647debeef9ff333c5e50231293afbddd109c70fde9be89b4fb8095e85e96d
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/Settings/Audio/routing_defaulthda.pfw	G04 HP 生成产品 含共享配置	1103	f07308f8edda953c2119fe7f4e0d966349da4f8506b18ac92c8c7f14ae0a4c15
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/Settings/Audio/routing_hdmi.pfw	G04 HP 生成产品 含共享配置	536	1b0ee57db43e8b1e91229f66b68426642113f9bc51ad482523f2e5ee1c04ce96
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/Structure/Audio/AudioClass.xml	G04 HP 生成产品 含共享配置	306	dab99fa4840f41ef49f2748410823f1d7f870ab9bdf120248653542a22cace72
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/Structure/Audio/DefaultHDaudioSubsystem.xml	G04 HP 生成产品 含共享配置	2335	7ee87e8e6d9a3306011c09cf4e14087f52c30608fd878955806b97ffc1f1d032
+device/intel/project-celadon	??	hp_89c3/audio/default/parameter-framework/Structure/Audio/HdmiSubsystem.xml	G04 HP 生成产品 含共享配置	738	1cfb0803eb09ed23cd536c41a94c3949a59d0ccb52de4c42d86c1b0c718cfbd5
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/0001-Update-SCO-config-details.patch	G04 HP 生成产品 含共享配置	2593	490a3f839300f92a408e66ed6e1a522e1e7bd4a8c4942f3fbe0b22ebea36c50f
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/a2dp_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	2276	b635368bb25b5f0dea72558aa3a9a3ba9e43a92f6ba60c41151eefc60185bea6
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/a2dp_in_audio_policy_configuration_7_0.xml	G04 HP 生成产品 含共享配置	904	eb869ea59eaa9308b19ac03a727d9ca39004812a16811804d66655513966c5aa
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	7873	d7fad521221f65d5d95c16e62f81c352beee566c5b30ed483feb60daff87abb0
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_criteria.conf	G04 HP 生成产品 含共享配置	6245	958b78bed34ee20384ff740168b709b71fbc806d08430eff6c6ca1f178c69e0b
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_engine_configuration.xml	G04 HP 生成产品 含共享配置	977	bcf8e291b665c18364e279c8c8dd357a6fbbe3fef3217396ccbf5952c72180b5
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_engine_criteria.xml	G04 HP 生成产品 含共享配置	1947	86c528ccd70e39b3b0ddc42184e9efdd7bbff2f597bcb68da50522f35cca3a9f
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_engine_criterion_types.xml.in	G04 HP 生成产品 含共享配置	4179	94230c50d5e82259fcd5bf9143f3630b7a823ec3702dedca5655abf50d32c6ff
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_engine_product_strategies.xml	G04 HP 生成产品 含共享配置	6738	9c1b04e8405d440a81b8d03cf1f8d129edcecb231b249131836ec77721c61207
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/audio_policy_volumes.xml	G04 HP 生成产品 含共享配置	10431	e8fc7ad7a790a651cc380be67c3a0926987d813b4c3d6bcd8d97f84d10549b97
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/bluetooth_audio_policy_configuration_7_0.xml	G04 HP 生成产品 含共享配置	2099	6bebd0b3451f136b0de815b0e0053f57abc922ddc199161e4c31569e89377af1
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/default_volume_tables.xml	G04 HP 生成产品 含共享配置	2617	f8aa903be87bc9b611fbf286ac3a7e302d0a511b35514da78ab7c8eecc012663
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/fallback/audio_policy_configuration_generic.xml	G04 HP 生成产品 含共享配置	1688	5f476018b6596e9663aa0ee59216ed3c11ae2a01fbd8674fa5a56c8517c4e552
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/fallback/audio_policy_volumes.xml	G04 HP 生成产品 含共享配置	12678	0a0b75614bdf7507a3f694a219f90d8cd562221ef6f0994cc01cab2cd899be4e
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/fallback/default_volume_tables.xml	G04 HP 生成产品 含共享配置	5133	700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/fallback/primary_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	1292	8fda5f2a09ca1803ff14c95e14836e511caf4828a4c5bb34a3ab7b9349ebd1a9
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/fallback/r_submix_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	2105	44aa04e6a3fe674bf22e1e87fee602ca4d42e701740bf96f0101fe6c3b2abe09
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/r_submix_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	2105	cc0226c68d4121f46af5be1ca15828ce78257df20a09893513d04b5c31b11787
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/stub_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	1866	ea0c5daad974cf5f0c070015e051c81221a77931412258dfdc36b9726ca08576
+device/intel/project-celadon	??	hp_89c3/audio/default/policy/usb_audio_policy_configuration.xml	G04 HP 生成产品 含共享配置	2431	d8fe827db640b8aeffcb650f9f855f5f9a677d5a5bc6f4b51f53e789a695b3eb
+device/intel/project-celadon	??	hp_89c3/audio/default/route/audio_criteria.xml	G04 HP 生成产品 含共享配置	3513	14996b9287dabaf8fa2c71000d1fece8c6acac4c024c2c9f173a0c4bd9c0f257
+device/intel/project-celadon	??	hp_89c3/audio/default/route/audio_criterion_types.xml	G04 HP 生成产品 含共享配置	5159	2d81fa09588125cc08482d4e0dbe25d09a64193a4d7dddc58951b523b1a4e6cd
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/AndroidBoard.mk	G04 HP 生成产品 含共享配置	6654	4505285ef04059bb6509d4a75f145d4514c438fc1413dfb2ed0b42be9a6b0ac7
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/ParameterFrameworkConfigurationPolicy.xml.in	G04 HP 生成产品 含共享配置	624	f1f70d7db7e43a1bef68ba943c9d16aee23b564320f5ecfb5c8fdb10e586b3d4
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/README.md	G04 HP 生成产品 含共享配置	517	82ef723963e40d5db2cae2d4d0261758c30282f1166cee07804deab2d5136bd1
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/PolicyConfigurableDomains.xml	G04 HP 生成产品 含共享配置	705306	ba35174f84ff3660b90427995571c951d5ee934833041fab73b34cf90a2e576f
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_input_source.pfw	G04 HP 生成产品 含共享配置	16924	64af0c2e9dc406dd9fe0390f9c7daf9c2ed02948c153a5662f4de976a9bf7178
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_accessibility.pfw	G04 HP 生成产品 含共享配置	17517	d8727d2865807bab7810257860fc1b90e1267af84870fcee3cb3b0a49d5eba34
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_dtmf.pfw	G04 HP 生成产品 含共享配置	17894	cd6262eccedd8efff726982aceeb3d09681e38ed4c58dd8fbf50fe8953d54738
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_enforced_audible.pfw	G04 HP 生成产品 含共享配置	10730	46f3aa1083fa77ae162b4fb7bcdc3a9c8951be59973ce1f086316a4b4ec659fe
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_media.pfw	G04 HP 生成产品 含共享配置	9621	94a20184e480d69c34e7fbc6d203f05132408344f7e58384e2f6bf6323937fda
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_phone.pfw	G04 HP 生成产品 含共享配置	13902	c84bb2ebae538f1076049bee61115a0064291ff9916425f05372bb216f59a387
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_rerouting.pfw	G04 HP 生成产品 含共享配置	8418	454a90b769e769d9d9b5402dfd426de1ab83355a450c3a0a64c91019d3b28567
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_sonification.pfw	G04 HP 生成产品 含共享配置	14943	a0097364cf7280df3aaa48f1a271c41dea0291a75eddf942b8b3076e2f7e7fff
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_sonification_respectful.pfw	G04 HP 生成产品 含共享配置	17379	f0991e31fe4c1a3dbe46b4c7591fa7b53d304367837b9a97d934951e6f345820
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/device_for_strategy_transmitted_through_speaker.pfw	G04 HP 生成产品 含共享配置	1087	3dd5eee2d12a8d58ee5aeae13b31ec807cb9eb749fe21d5bc5d8e40bda837fb1
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/strategy_for_stream.pfw	G04 HP 生成产品 含共享配置	1129	4f66634946e20e7e2af357e19d5b16f9b831c93c42c03c453358bea1f0db4b06
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/strategy_for_usage.pfw	G04 HP 生成产品 含共享配置	1979	811605e0380cdbe50146692059429447b279d6fd0bf5e2e0c65601c416b2e25d
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Settings/volumes.pfw	G04 HP 生成产品 含共享配置	1418	d5a971b2f7a9afbff4bb827df27bd4113089750f9274d7563a0dc5ac0a5c8297
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/SettingsNoInput/device_for_input_source.pfw	G04 HP 生成产品 含共享配置	6199	9c8ebde3eb7e1e3abde4fd6a3e59f55dca9a3c0cab9cfe4dcdb31c8395933f41
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/SettingsNoOutput/device_for_strategies.pfw	G04 HP 生成产品 含共享配置	5346	c504a9d9150e267094b4a1aab2a334063031a470c37a5200e35689e8cb6b09aa
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Structure/PolicyClass.xml	G04 HP 生成产品 含共享配置	253	4493a9aecd0b429f3955c59447fce4f6ce9ad0130d54704f69924f1f2cfad2f4
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Structure/PolicySubsystem-CommonTypes.xml	G04 HP 生成产品 含共享配置	10851	e6682a35b536c9dd0e9e2eb4662eee2a601b3bb785a936ccb34a6cada681c966
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/Structure/PolicySubsystem.xml	G04 HP 生成产品 含共享配置	9189	f57dc10e015cb7274d41d8648b92c7868e842ff225c293270a18da7545bcf3cc
+device/intel/project-celadon	??	hp_89c3/audio/reference_configurable_audio_policy/policy_criteria.txt	G04 HP 生成产品 含共享配置	1689	c3348f63c90be98f7907b93dd3cca9a820b631980d3e6a7e13343faf275b1a04
+device/intel/project-celadon	??	hp_89c3/auto_switch_pt_usb_vms.sh	G04 HP 生成产品 含共享配置	530	6908c76cc87df777f4e38c5459f10a357d65d5cf9f5034c218709f667251457c
+device/intel/project-celadon	??	hp_89c3/bldr_utils.img	G04 HP 生成产品 含共享配置	31457280	dd81f93c8a685aab73db5c36b588c01a04f96dc9d0593abf7df0926eb6a414de
+device/intel/project-celadon	??	hp_89c3/cam_sharing/0001-Netlink-sync.patch	G04 HP 生成产品 含共享配置	5931	955b9c49cd5b8fc2cc35f71d2e0f026aba4abe2390300734aec142e4f76d5563
+device/intel/project-celadon	??	hp_89c3/cam_sharing/IntelCameraService	G04 HP 生成产品 含共享配置	849944	697dbafb44d567d07d816330f0af9a028c37c0048126e050587ea68392b094d6
+device/intel/project-celadon	??	hp_89c3/cam_sharing/virtualcamera.service	G04 HP 生成产品 含共享配置	391	a9991e3ee176fbb7befbec6b94af29201576a9a610690be07e084d0fd60dcbc0
+device/intel/project-celadon	??	hp_89c3/check_lowmem.sh	G04 HP 生成产品 含共享配置	236	84cd7b5aaabeb78a17a7e2ddeef1c96f7f517221e5adea4047337e7ed67728c9
+device/intel/project-celadon	??	hp_89c3/compatibility_matrix.xml	G04 HP 生成产品 含共享配置	205	7f4b6d6ae4488dbaef5999d0057f78c75849f8229da715ac72af474567f09486
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/aaos_diffconfig	G04 HP 生成产品 含共享配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/caas_diffconfig	G04 HP 生成产品 含共享配置	27	fbe29bde876f5d39a397615f30365ec6bca8c7f552ec0ffd51dbd53f06421ba9
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/debug_diffconfig	G04 HP 生成产品 含共享配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/qnx_diffconfig	G04 HP 生成产品 含共享配置	79	24a563120ca10fd4baa9ce4c704eaeba9fda61bf14ef88c4dfdb0b105909a20f
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/virt_diffconfig	G04 HP 生成产品 含共享配置	847	dbf0052ea67a4230fce122e9c03e481b37f94ac40144039ad42da21251a43843
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2023/x86_64_defconfig	G04 HP 生成产品 含共享配置	216393	f02108470791d0de254f5b6a1f43562347dee7ebbdb91759c742bb94aa3e1a87
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/aaos_diffconfig	G04 HP 生成产品 含共享配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/avf_disable_diffconfig	G04 HP 生成产品 含共享配置	665	5dec217ab6e54913453808b61e453e879214fa7ba523e5365bad1a1d330661c9
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/caas_diffconfig	G04 HP 生成产品 含共享配置	324	ef00b1b848dfe92696a5a773cc1a852e9c7f7e19398532a30dc963a4fb627d56
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/debug_diffconfig	G04 HP 生成产品 含共享配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/virt_diffconfig	G04 HP 生成产品 含共享配置	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	hp_89c3/config-lts/linux-intel-lts2024/x86_64_defconfig	G04 HP 生成产品 含共享配置	226068	5ed959435aa0a502cacd2fc7812ffb77065fdc05616d62523913d0e60f030aca
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2023-chromium/caas_diffconfig	G04 HP 生成产品 含共享配置	362	bd8a9848025c77204521b80732335c6e8e035dfa345d88b9e5790dce68f80ad3
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2023-chromium/debug_diffconfig	G04 HP 生成产品 含共享配置	2480	83c0aaf40a7858f44ffcef461a13de442719ee7e19d4b7051efe9677f0cd69e7
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2023-chromium/virt_diffconfig	G04 HP 生成产品 含共享配置	698	26f658fa68c2b9a58e295a16b03600d210390cab232a8ff0a737b0b88e0dc9d0
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2023-chromium/x86_64_defconfig	G04 HP 生成产品 含共享配置	216516	125fbefd1a5d84cdddc23c37d8a697870b70bdb4c3b0991d785e1b1121256486
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2024-android/aaos_diffconfig	G04 HP 生成产品 含共享配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2024-android/caas_diffconfig	G04 HP 生成产品 含共享配置	330	b5f36f2615e6975c4cface0d85d06d77aa8e2c7e4096f931678431a8942ac07e
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2024-android/debug_diffconfig	G04 HP 生成产品 含共享配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2024-android/virt_diffconfig	G04 HP 生成产品 含共享配置	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	hp_89c3/config-lts/lts2024-android/x86_64_defconfig	G04 HP 生成产品 含共享配置	222785	70a98bfba0da774191d7cc62701a89ea89e65dc18ea61475846071cc9836363b
+device/intel/project-celadon	??	hp_89c3/device.mk	G04 HP 生成产品 含共享配置	39928	df73daef10c0c1427a29437bca5282b1e24bb64d2fbab85d59ea681c18ef8a7e
+device/intel/project-celadon	??	hp_89c3/extra_files/abota-fw/update_ifwi_ab.sh	G04 HP 生成产品 含共享配置	575	5f756a9c6b549ad854cb6f3302352e7e9ea824194fa5dde8d8b549a14aefeb85
+device/intel/project-celadon	??	hp_89c3/extra_files/abota-fw/update_ifwi_boot.sh	G04 HP 生成产品 含共享配置	2115	50408c3330d09c0e7cab0726eef7a405c0f0b4af5b9790ce25f57de14269669c
+device/intel/project-celadon	??	hp_89c3/extra_files/abota-fw/upgrade_o/fw_update.sh	G04 HP 生成产品 含共享配置	2080	6d3158b64a11c550222626021ebdedaf14e15a20765281ec5e5f62a072358b3e
+device/intel/project-celadon	??	hp_89c3/extra_files/abota-fw/upgrade_o/updater_ab.sh	G04 HP 生成产品 含共享配置	382	fab156fbfe69cde0c289eaa5b5b46623e91bad4f9b073a16df5dc49a5510e06a
+device/intel/project-celadon	??	hp_89c3/extra_files/acpio-partition/dummy-ssdt.asl	G04 HP 生成产品 含共享配置	499	d0d2c3c44dc5d0ff2e03d3e9d7e4d37be6f78595011068af71c795b66c592ab1
+device/intel/project-celadon	??	hp_89c3/extra_files/audio/auto_hal.in	G04 HP 生成产品 含共享配置	393	920ff11d51aec4d69ffb813da8e3d64c42d98302d116c3b9c3bc7fe030844427
+device/intel/project-celadon	??	hp_89c3/extra_files/avx/checkavx.sh	G04 HP 生成产品 含共享配置	223	9b8a9fb6b613599aa0909408e8d60c40b55be09cff99dbab4732a4375403bc6e
+device/intel/project-celadon	??	hp_89c3/extra_files/bluetooth/android.hardware.telephony.automotive.xml	G04 HP 生成产品 含共享配置	858	d23a6632728e60d2659c04fc1da6f53955a0bf1138739cd349ed39d0aa15b26f
+device/intel/project-celadon	??	hp_89c3/extra_files/boot-arch/set_soc_prop.sh	G04 HP 生成产品 含共享配置	301	6f8a0419ff3eac294421aa0cd58f4a05bf2763a42f20581fe8ad62a751a971d3
+device/intel/project-celadon	??	hp_89c3/extra_files/boot-arch/startup.nsh	G04 HP 生成产品 含共享配置	415	f2e1897b9ce2a9b2b6917b47dfa1dd9a3756b6514fb8aa4a2945d419282febb6
+device/intel/project-celadon	??	hp_89c3/extra_files/boot-arch/update_ifwi_ab.sh	G04 HP 生成产品 含共享配置	1760	faf7310b79f083346a646c7eeebe9d07e841c6770e2c746229fdf99f4b7edae9
+device/intel/project-celadon	??	hp_89c3/extra_files/camera-ext/external_camera_config.xml	G04 HP 生成产品 含共享配置	2268	dba2c2b30fe21ff5cf64e8be7ce8b124ebbba60bdc1577b337f34104651bcc3d
+device/intel/project-celadon	??	hp_89c3/extra_files/camera-ext/media_profiles_V1_0.xml	G04 HP 生成产品 含共享配置	62137	e4116708c1691a2e90926e4ec94b0180173104a93af90cea21309a825602427e
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/auto_hal.in	G04 HP 生成产品 含共享配置	1430	ef4ce9e316fc9fdbc17eabbb38b48ea66407b5d2e14617a6d3cf21a69f88b1c8
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs.xml	G04 HP 生成产品 含共享配置	751	30644103852a95277fd849295a63df04c05fe90febe24535ce3e4016626f7e11
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_c2.xml	G04 HP 生成产品 含共享配置	751	30644103852a95277fd849295a63df04c05fe90febe24535ce3e4016626f7e11
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_c2_gen12.xml	G04 HP 生成产品 含共享配置	8339	9ddc3448d145699ec54e0dc015174bc75b951121c9d60dcde21131c0c87ca3fa
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_gen13.xml	G04 HP 生成产品 含共享配置	757	3e6615ac6b064a732cb00fe09fcac7a79f780db69df3d975610d137a24c77a7d
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_intel_c2_video.xml	G04 HP 生成产品 含共享配置	7075	abfa4a299bafc3947244af89d87a575c04a4ad3f2469be1b02977cb4da605f55
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_intel_c2_video_gen13.xml	G04 HP 生成产品 含共享配置	7016	b17bd8d382a05e51e9a0dabb5770f52dc3016e71ec29256bbf16118a126be6df
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_performance_c2_adl.xml	G04 HP 生成产品 含共享配置	9663	3b77fd16750a12113c6dcdecff571f5b0a2c7488b8ff9b8ad9f6fae3c68d232b
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_codecs_performance_c2_tgl.xml	G04 HP 生成产品 含共享配置	8408	a81f211ec4823acd05ea92f67f677cf3d74698fc836e73fbcefd3afd88b15081
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_profiles_1080p.xml	G04 HP 生成产品 含共享配置	62139	473012686880753429bb39fd7408d0a0a801f735a649de00df1ed7bc2d480a02
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/media_profiles_caas.xml	G04 HP 生成产品 含共享配置	18661	cb93137a069a3d8ba2b73abf99cf161ebad91784de3bbaab0e482a868f0f4181
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/mfx_c2_store.conf	G04 HP 生成产品 含共享配置	413	17bb431b2f72d18b62d82dfd3da07f18ac0821501093bb7e7e032619d5833ea7
+device/intel/project-celadon	??	hp_89c3/extra_files/codec2/mfx_c2_store_gen13.conf	G04 HP 生成产品 含共享配置	462	edcd70429e5cffa579da7082c89174ad061d6343d87427b927674c9104c8b365
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/auto_hal.in	G04 HP 生成产品 含共享配置	744	7642e7de68f10ea51c7272ff8a85d06b09ee2dc61e8b62c596aea76f4e38c699
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_gen12.xml	G04 HP 生成产品 含共享配置	3285	4aa38e04062d7c8d57a9ab36ad425177f70cb877a0a718f4d95577ce1e896ce4
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_gen9.xml	G04 HP 生成产品 含共享配置	3285	4aa38e04062d7c8d57a9ab36ad425177f70cb877a0a718f4d95577ce1e896ce4
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_performance_adl.xml	G04 HP 生成产品 含共享配置	12094	4f36411dab10e4c270bbc85a2ef513f5eff40306d0ebb0b46273f14594f99fa0
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_performance_cml.xml	G04 HP 生成产品 含共享配置	7250	b62dc03a7a0e2fa1e9b33d10bf63508e1379976aa64d0ccbf5937008959b1af4
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_performance_tgl.xml	G04 HP 生成产品 含共享配置	7364	6925ef6e42fdb405d9ccdf51bda87d7e521d7fcfa9bdba2080ead082e3cfdea8
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_codecs_vp9.xml	G04 HP 生成产品 含共享配置	3674	c118e14d6ac059d8ebfb4f341adfdf154b670df5dc3b3ada34b91ff5941c8c42
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_profiles.xml	G04 HP 生成产品 含共享配置	18331	7b51454b48f8c032f0b521c49b77fe8096fb640d490818e665da29ae49da8c98
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/media_profiles_1080p.xml	G04 HP 生成产品 含共享配置	18759	e50f83f22095be21b0f1e00ec5020e5260234104eeeaef60836c7af6930d8c63
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/mfx_omxil_core.conf	G04 HP 生成产品 含共享配置	13	94f59a48294d99f8d9b7632cd5a1742670c7735fe37ec7c555aab939b635fdde
+device/intel/project-celadon	??	hp_89c3/extra_files/codecs/mfx_omxil_core_vp9.conf	G04 HP 生成产品 含共享配置	62	2b086792c9609a52ba35ce18e49da108102aa8c7313f7a76cea772cb7e48be78
+device/intel/project-celadon	??	hp_89c3/extra_files/debug-crashlogd/init.crashlogd.rc	G04 HP 生成产品 含共享配置	2159	50603105914d0fad9e49f0f6b3c4edd2ec494c00f62f9c899e63422734e719a7
+device/intel/project-celadon	??	hp_89c3/extra_files/ethernet/load_eth_modules.in	G04 HP 生成产品 含共享配置	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+device/intel/project-celadon	??	hp_89c3/extra_files/firststage-mount/config.asl	G04 HP 生成产品 含共享配置	1934	a08ed9627962f30d06c6c0139dbf12111282d6949d7f64aff532aa6712c5a51a
+device/intel/project-celadon	??	hp_89c3/extra_files/graphics/auto_hal.in	G04 HP 生成产品 含共享配置	1559	06bfba59da486da75fb74a43605c5414e07ce3ef3457eb37871ea6d2b22da4bd
+device/intel/project-celadon	??	hp_89c3/extra_files/graphics/drirc	G04 HP 生成产品 含共享配置	503	65f16afae5b3bc38484508dd8102466975d6c4fa02b8d0a8cb0a1c4a476c51c0
+device/intel/project-celadon	??	hp_89c3/extra_files/graphics/intel.icd	G04 HP 生成产品 含共享配置	26	1be8086915680f33757880f1440a01369a2a14c9ef02fbe1a74306dfba882fea
+device/intel/project-celadon	??	hp_89c3/extra_files/intel_prop/intel_prop.cfg	G04 HP 生成产品 含共享配置	633	4ba9062b4dc1a7b5bc02465329c48dcb2b07d8d4de0d19f7400df1091890c2be
+device/intel/project-celadon	??	hp_89c3/extra_files/kernel/load_kernel_modules.in	G04 HP 生成产品 含共享配置	124	f66e20471dfb1c10da6e4980348c1a3372e4d77da56030725d7c63fb2bbd0550
+device/intel/project-celadon	??	hp_89c3/extra_files/media/auto_hal.in	G04 HP 生成产品 含共享配置	531	471af598ef6322384cf7d4b979d2a5146664ee83059a957c95cf5535a91a8e3e
+device/intel/project-celadon	??	hp_89c3/extra_files/media/igfx_user_feature_next.txt	G04 HP 生成产品 含共享配置	85	ba7d32e086f215b01da41581b55abe755e9bf8e623be81c1c5ab4809dcbe7ee6
+device/intel/project-celadon	??	hp_89c3/extra_files/power/android_pm_tune.sh	G04 HP 生成产品 含共享配置	284	ea44c4dbe6f557ff4f7222386fe62f2344b4d2666b59443e6c4c33d08b9d50f4
+device/intel/project-celadon	??	hp_89c3/extra_files/power/auto_hal.in	G04 HP 生成产品 含共享配置	387	9484cd6866ebc61cd988f353b52d63200a6a164695adfa996ffccc25e60e5ed2
+device/intel/project-celadon	??	hp_89c3/extra_files/public-libraries/public.libraries.txt	G04 HP 生成产品 含共享配置	117	bf724c48d22a1ff10e79d1fdc1111601692ab9dd76d0133860b2dca3cf4131ea
+device/intel/project-celadon	??	hp_89c3/extra_files/sensors/auto_hal.in	G04 HP 生成产品 含共享配置	182	cd3f16bbf3c59c68936c9eeebb9538c8aaeab63b65f745c0aabc0b64ce4c8222
+device/intel/project-celadon	??	hp_89c3/extra_files/slot-ab/postinstall.sh	G04 HP 生成产品 含共享配置	138	abb3e7234a7005947dae2eeaef6acfe28b4b6433b74c3c1d41736ac511f2fd64
+device/intel/project-celadon	??	hp_89c3/extra_files/suspend/auto_hal.in	G04 HP 生成产品 含共享配置	169	6f54046d500acb84f7c34e72cca7a2192974b05f3f9b11ad5b88e78ae9447478
+device/intel/project-celadon	??	hp_89c3/extra_files/tee/load_trusty_modules.in	G04 HP 生成产品 含共享配置	509	7974d9af68a1b01d0028fc4ecb7041e6c03008f112fa8bdcca2c161331bdb625
+device/intel/project-celadon	??	hp_89c3/extra_files/tee/trusty_project-celadon.mk	G04 HP 生成产品 含共享配置	2064	8a558f7e2fd44c4717460db57cfcc2dd4930e2fe7d63e4e98cbd6e86005596b1
+device/intel/project-celadon	??	hp_89c3/extra_files/thermal/auto_hal.in	G04 HP 生成产品 含共享配置	191	c409f6aaf8ad1701d4f0acbe8d3895f9ac56c16d7d73e1bee8b90efac7a2f6f9
+device/intel/project-celadon	??	hp_89c3/extra_files/trusty/load_trusty_modules.in	G04 HP 生成产品 含共享配置	509	7974d9af68a1b01d0028fc4ecb7041e6c03008f112fa8bdcca2c161331bdb625
+device/intel/project-celadon	??	hp_89c3/extra_files/trusty/trusty_project-celadon.mk	G04 HP 生成产品 含共享配置	2064	8a558f7e2fd44c4717460db57cfcc2dd4930e2fe7d63e4e98cbd6e86005596b1
+device/intel/project-celadon	??	hp_89c3/extra_files/usb-gadget/auto_hal.in	G04 HP 生成产品 含共享配置	362	f0b332bc1b410665b43fc3f8e83d41d402552686be21c15b32f4534192a8daaf
+device/intel/project-celadon	??	hp_89c3/extra_files/usb-init/load_usb_modules.in	G04 HP 生成产品 含共享配置	247	5a2f1e3f460a0e2f61b7d3b3f862778475c7e499b22c8c9d911bbeda67af409c
+device/intel/project-celadon	??	hp_89c3/extra_files/usb-otg-switch/usb_otg_switch.sh	G04 HP 生成产品 含共享配置	1108	e73ca5905814726c0d0aed352243ebf8416d3d60dc6fd426b4f81c3ceddd6d4b
+device/intel/project-celadon	??	hp_89c3/extra_files/vendor-partition/mkshrc_recovery	G04 HP 生成产品 含共享配置	484	99b30908896ccf0d0adff97048bf0f13671c4dd8c7280603b90e40be912a07c3
+device/intel/project-celadon	??	hp_89c3/extra_files/vendor-partition/sh_recovery	G04 HP 生成产品 含共享配置	680640	35dae63fb5c186662177bc7fbb0d7f7aa008ab1c6ec45b360d04b3bed11d7bfe
+device/intel/project-celadon	??	hp_89c3/extra_files/vendor-partition/toolbox_recovery	G04 HP 生成产品 含共享配置	893976	f7ce73bfec6a3a7c593eee48ce14b45f0d15b4d62977a24d6b24a4c88bef7971
+device/intel/project-celadon	??	hp_89c3/extra_files/wlan/load_iwl_modules.sh	G04 HP 生成产品 含共享配置	287	9735ec0d491f5b85a78d42672818586efde4af07dc7c594be19eb4d393a2947a
+device/intel/project-celadon	??	hp_89c3/file_share.sh	G04 HP 生成产品 含共享配置	221	d0323919c5e070206cef0251d898b49bd74983bf451e5c048e960b8b48ca05db
+device/intel/project-celadon	??	hp_89c3/findall.py	G04 HP 生成产品 含共享配置	2921	f6fa75f6b00bce4161cba6928db7654cc62ee62a135da2f6ab62f5113cd0891e
+device/intel/project-celadon	??	hp_89c3/flash_cmd.sh	G04 HP 生成产品 含共享配置	2068	3ebce0352dd4f543bbb6e10ec0e29741e4a104fceee988464f63511835bf8d4c
+device/intel/project-celadon	??	hp_89c3/flashfiles.ini	G04 HP 生成产品 含共享配置	9873	3f17cedcfc654948dedfb6b373c295cc0ec5b50a95f9d93821949a7ee1c0a55f
+device/intel/project-celadon	??	hp_89c3/framework_compatibility_matrix.xml	G04 HP 生成产品 含共享配置	321	14f7f7b26517d323420240b1bc3ba2b91846de8003b58eb29821774fe3595a54
+device/intel/project-celadon	??	hp_89c3/framework_manifest.xml	G04 HP 生成产品 含共享配置	3871	d8a32c80cf18b1f65f4cbbcf022d2b85ca5e63898a6cc581d37bc3460e838fc1
+device/intel/project-celadon	??	hp_89c3/fstab	G04 HP 生成产品 含共享配置	5013	0c6f1553a7fc35c0ce351381c7f5bc569c177f9565e618beb9b4c9d9228576cd
+device/intel/project-celadon	??	hp_89c3/fstab.recovery	G04 HP 生成产品 含共享配置	4496	6ff7a23c5dee27a2eec8e3de2310d4f2943e2c1f11586607acc4cf104f4df1aa
+device/intel/project-celadon	??	hp_89c3/gpt.ini	G04 HP 生成产品 含共享配置	3096	32f6626a07257744300415a07cdf3311e339b2c912c021dae0bbc1f2f1178a39
+device/intel/project-celadon	??	hp_89c3/guest_pm_control	G04 HP 生成产品 含共享配置	7336	1b1f6984d7ba555b9a7cd756885a0cd94e12dc9b5f94f62f7c4b535c7ffb4a46
+device/intel/project-celadon	??	hp_89c3/hp_89c3.mk	G04 HP 生成产品 含共享配置	3524	db9434e1c072240c7ff7fb0860b918b1ce80992e030dfbecb0d5a23e5a6a40f9
+device/intel/project-celadon	??	hp_89c3/init.avf.rc	G04 HP 生成产品 含共享配置	346	e81690de83ce042e92dc5a1bd2ce44b052c9abb519993a9084e7fc40143ddf7d
+device/intel/project-celadon	??	hp_89c3/init.rc	G04 HP 生成产品 含共享配置	33475	a41ffff9e061149497751c51ed7ab7cf1edad253ccb084dc9cbba1064fdaf0c7
+device/intel/project-celadon	??	hp_89c3/init.recovery.rc	G04 HP 生成产品 含共享配置	5014	8ccbd0dbdc8a9c0f16dfaded5cb5f46e2171133c6aa5e7196917a5295e29b2a5
+device/intel/project-celadon	??	hp_89c3/intel-thermal-conf.xml	G04 HP 生成产品 含共享配置	8765	4c400e33b47d2d547fc80bf3b17d1084bb9e66d06dab9d6326494468a5347287
+device/intel/project-celadon	??	hp_89c3/manifest.xml	G04 HP 生成产品 含共享配置	1209	efe613619886de1e929447f6844404b314d1c41635937a9f37882ba8f526b735
+device/intel/project-celadon	??	hp_89c3/mixins.spec	G04 HP 生成产品 含共享配置	3748	18e79e9c1eadaeb01bae5ae18dd0fa44ed88cedfc0f5d1531e80b170fc228d5c
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/core/res/res/values/config.xml	G04 HP 生成产品 含共享配置	9679	ea7fcf08db8895c0766915803f59ee92c8309b70b607214269548a1405dcff64
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/core/res/res/values/strings.xml	G04 HP 生成产品 含共享配置	219	a7415d906886ebc7721c33b7947a1451d49f9e5af4c4dafba67df4397b4ddc6c
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/core/res/res/values/symbols.xml	G04 HP 生成产品 含共享配置	81	3969ae66e7179530c1990229968338e9c9e83b29055a9c5fc81bea95802182ac
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/core/res/res/xml/power_profile.xml	G04 HP 生成产品 含共享配置	9184	6e5bef269f081ebeed282f42b0ff18f499c18776967f711860b31a23f43322ff
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml	G04 HP 生成产品 含共享配置	1163	dd25fb176f213fd31411f531e90004263e07e0c54233f8a86159fc50507da7a8
+device/intel/project-celadon	??	hp_89c3/overlay/frameworks/base/packages/SystemUI/res/values/config.xml	G04 HP 生成产品 含共享配置	1210	1fb479059a43e2957ad343b452272cf56f375d7aa83d23e066548b7e3e034aec
+device/intel/project-celadon	??	hp_89c3/overlay/packages/apps/Bluetooth/res/values/config.xml	G04 HP 生成产品 含共享配置	1314	0ae3b37207d682a7450a660d78d5277c9f0181fdbecd3f8e0e222854d310acfd
+device/intel/project-celadon	??	hp_89c3/permissions/caas_feature_overrides.xml	G04 HP 生成产品 含共享配置	203	7f2e391c30ae7aa041024221065d886e17640bf59f6ad1f174f49822b924679b
+device/intel/project-celadon	??	hp_89c3/setup_audio_host.sh	G04 HP 生成产品 含共享配置	1195	e2081c0295a2d8d2169ded1ecabc8d3df02953a8c3576df7ee52a1e5412464a7
+device/intel/project-celadon	??	hp_89c3/sof_audio/configure_sof.sh	G04 HP 生成产品 含共享配置	2116	5d8f8be66a953c024ca0eaf122735c1570648654286474ebe413b52904567c44
+device/intel/project-celadon	??	hp_89c3/system.prop	G04 HP 生成产品 含共享配置	1501	191b5c5fb124d77e208a1e6f3d9307736db527f6b87114d1a2f88eb7e550348c
+device/intel/project-celadon	??	hp_89c3/thermald.service	G04 HP 生成产品 含共享配置	305	87dbef8c3e950ea5ad8adb0a5c3b00ad56c0c22d7bbef9aa9e6c378a58408a7a
+device/intel/project-celadon	??	hp_89c3/ueventd.rc	G04 HP 生成产品 含共享配置	3714	2fc7e782176b461aeef1a16bebc0aa2cfe14e36821b479e08bf1adc46a8acad6
+device/intel/project-celadon	??	hp_89c3/wakeup.py	G04 HP 生成产品 含共享配置	1021	417bd21d2ddd354363308b70d014051ebe96fb7b22b93646561dd034cd2fd697
+device/intel/project-celadon	??	pvhk4/AndroidBoard.mk	G05 Dell 生成产品 含 G06 音频配置	41274	bdcdc9998966d5a1dd3c8cca0a3585005bd1540d9ae59f86e1ee78be05517b27
+device/intel/project-celadon	??	pvhk4/AndroidProducts.mk	G05 Dell 生成产品 含 G06 音频配置	702	60111c784f4a619ae917e1cee5eed0bd19ac64f21395bcf12edcebb8cae97476
+device/intel/project-celadon	??	pvhk4/BoardConfig.mk	G05 Dell 生成产品 含 G06 音频配置	31352	a450a55b76a27b2c77ca3e9b3e7e1a21188932105a211e48bf395e81f6bd0e4e
+device/intel/project-celadon	??	pvhk4/acpi/dummy.dtb	G05 Dell 生成产品 含 G06 音频配置	36	af5f75fbf56353d1bbff22a2b88e155b76f8be7c22bf455b1fc27260a06f44ab
+device/intel/project-celadon	??	pvhk4/android-removed-permissions.xml	G05 Dell 生成产品 含 G06 音频配置	1112	4e5cc56493d2dfd3f4b5204f6f428767f612697a21cf2d236d678b09f3234b0c
+device/intel/project-celadon	??	pvhk4/audio/AndroidBoard.mk	G05 Dell 生成产品 含 G06 音频配置	863	a1129b7895a688e02c4b2d62f0b08fbd85f8c2eb84f3428e152f8f9270b932be
+device/intel/project-celadon	??	pvhk4/audio/default/AndroidBoard.mk	G05 Dell 生成产品 含 G06 音频配置	2934	b8d2fff69d98b135a4f5b710cd46e350ab96136fc4e2375c195d9060c695099e
+device/intel/project-celadon	??	pvhk4/audio/default/effect/audio_effects.xml	G05 Dell 生成产品 含 G06 音频配置	5832	61c6fe7cdd977c32b0014bdf1b07277b1cb7bebe1369b8907660fdee72d639a3
+device/intel/project-celadon	??	pvhk4/audio/default/effect/audio_effects_config.xml	G05 Dell 生成产品 含 G06 音频配置	8817	88941498691f5ab62df2b0282b40baa275220331cea5ecacc2d4c1892ddb1328
+device/intel/project-celadon	??	pvhk4/audio/default/mixer_paths_0.xml	G05 Dell 生成产品 含 G06 音频配置	941	4828c07625b0271ed955d8e5be0a134a56881f98b012d142877324be7a5e214d
+device/intel/project-celadon	??	pvhk4/audio/default/mixer_paths_ehl.xml	G05 Dell 生成产品 含 G06 音频配置	870	dc15935fc5e559208edd1ae3521d26d6f6e3173223a0392c971c51a0476b97fa
+device/intel/project-celadon	??	pvhk4/audio/default/mixer_paths_usb.xml	G05 Dell 生成产品 含 G06 音频配置	171	0a4b2593a057a2deb567a4e931b6e4e70556ce38efbeae0660718590702d3d23
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/AudioCriteria.txt	G05 Dell 生成产品 含 G06 音频配置	491	2040de62519d33f54afe9df2f1b92630bcf93e4b7bfae6f45bd7b984db8bf930
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/AudioParameterFramework.xml	G05 Dell 生成产品 含 G06 音频配置	684	428647debeef9ff333c5e50231293afbddd109c70fde9be89b4fb8095e85e96d
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/Settings/Audio/routing_defaulthda.pfw	G05 Dell 生成产品 含 G06 音频配置	1103	f07308f8edda953c2119fe7f4e0d966349da4f8506b18ac92c8c7f14ae0a4c15
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/Settings/Audio/routing_hdmi.pfw	G05 Dell 生成产品 含 G06 音频配置	536	1b0ee57db43e8b1e91229f66b68426642113f9bc51ad482523f2e5ee1c04ce96
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/Structure/Audio/AudioClass.xml	G05 Dell 生成产品 含 G06 音频配置	306	dab99fa4840f41ef49f2748410823f1d7f870ab9bdf120248653542a22cace72
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/Structure/Audio/DefaultHDaudioSubsystem.xml	G05 Dell 生成产品 含 G06 音频配置	2335	7ee87e8e6d9a3306011c09cf4e14087f52c30608fd878955806b97ffc1f1d032
+device/intel/project-celadon	??	pvhk4/audio/default/parameter-framework/Structure/Audio/HdmiSubsystem.xml	G05 Dell 生成产品 含 G06 音频配置	738	1cfb0803eb09ed23cd536c41a94c3949a59d0ccb52de4c42d86c1b0c718cfbd5
+device/intel/project-celadon	??	pvhk4/audio/default/policy/0001-Update-SCO-config-details.patch	G05 Dell 生成产品 含 G06 音频配置	2593	490a3f839300f92a408e66ed6e1a522e1e7bd4a8c4942f3fbe0b22ebea36c50f
+device/intel/project-celadon	??	pvhk4/audio/default/policy/a2dp_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	2276	b635368bb25b5f0dea72558aa3a9a3ba9e43a92f6ba60c41151eefc60185bea6
+device/intel/project-celadon	??	pvhk4/audio/default/policy/a2dp_in_audio_policy_configuration_7_0.xml	G05 Dell 生成产品 含 G06 音频配置	904	eb869ea59eaa9308b19ac03a727d9ca39004812a16811804d66655513966c5aa
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	7873	d7fad521221f65d5d95c16e62f81c352beee566c5b30ed483feb60daff87abb0
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_criteria.conf	G05 Dell 生成产品 含 G06 音频配置	6245	958b78bed34ee20384ff740168b709b71fbc806d08430eff6c6ca1f178c69e0b
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_engine_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	977	bcf8e291b665c18364e279c8c8dd357a6fbbe3fef3217396ccbf5952c72180b5
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_engine_criteria.xml	G05 Dell 生成产品 含 G06 音频配置	1947	86c528ccd70e39b3b0ddc42184e9efdd7bbff2f597bcb68da50522f35cca3a9f
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_engine_criterion_types.xml.in	G05 Dell 生成产品 含 G06 音频配置	4179	94230c50d5e82259fcd5bf9143f3630b7a823ec3702dedca5655abf50d32c6ff
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_engine_product_strategies.xml	G05 Dell 生成产品 含 G06 音频配置	6738	9c1b04e8405d440a81b8d03cf1f8d129edcecb231b249131836ec77721c61207
+device/intel/project-celadon	??	pvhk4/audio/default/policy/audio_policy_volumes.xml	G05 Dell 生成产品 含 G06 音频配置	10431	e8fc7ad7a790a651cc380be67c3a0926987d813b4c3d6bcd8d97f84d10549b97
+device/intel/project-celadon	??	pvhk4/audio/default/policy/bluetooth_audio_policy_configuration_7_0.xml	G05 Dell 生成产品 含 G06 音频配置	2099	6bebd0b3451f136b0de815b0e0053f57abc922ddc199161e4c31569e89377af1
+device/intel/project-celadon	??	pvhk4/audio/default/policy/default_volume_tables.xml	G05 Dell 生成产品 含 G06 音频配置	2617	f8aa903be87bc9b611fbf286ac3a7e302d0a511b35514da78ab7c8eecc012663
+device/intel/project-celadon	??	pvhk4/audio/default/policy/fallback/audio_policy_configuration_generic.xml	G05 Dell 生成产品 含 G06 音频配置	1688	5f476018b6596e9663aa0ee59216ed3c11ae2a01fbd8674fa5a56c8517c4e552
+device/intel/project-celadon	??	pvhk4/audio/default/policy/fallback/audio_policy_volumes.xml	G05 Dell 生成产品 含 G06 音频配置	12678	0a0b75614bdf7507a3f694a219f90d8cd562221ef6f0994cc01cab2cd899be4e
+device/intel/project-celadon	??	pvhk4/audio/default/policy/fallback/default_volume_tables.xml	G05 Dell 生成产品 含 G06 音频配置	5133	700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec
+device/intel/project-celadon	??	pvhk4/audio/default/policy/fallback/primary_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	1292	8fda5f2a09ca1803ff14c95e14836e511caf4828a4c5bb34a3ab7b9349ebd1a9
+device/intel/project-celadon	??	pvhk4/audio/default/policy/fallback/r_submix_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	2105	44aa04e6a3fe674bf22e1e87fee602ca4d42e701740bf96f0101fe6c3b2abe09
+device/intel/project-celadon	??	pvhk4/audio/default/policy/r_submix_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	2105	cc0226c68d4121f46af5be1ca15828ce78257df20a09893513d04b5c31b11787
+device/intel/project-celadon	??	pvhk4/audio/default/policy/stub_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	1866	ea0c5daad974cf5f0c070015e051c81221a77931412258dfdc36b9726ca08576
+device/intel/project-celadon	??	pvhk4/audio/default/policy/usb_audio_policy_configuration.xml	G05 Dell 生成产品 含 G06 音频配置	2431	d8fe827db640b8aeffcb650f9f855f5f9a677d5a5bc6f4b51f53e789a695b3eb
+device/intel/project-celadon	??	pvhk4/audio/default/route/audio_criteria.xml	G05 Dell 生成产品 含 G06 音频配置	3513	14996b9287dabaf8fa2c71000d1fece8c6acac4c024c2c9f173a0c4bd9c0f257
+device/intel/project-celadon	??	pvhk4/audio/default/route/audio_criterion_types.xml	G05 Dell 生成产品 含 G06 音频配置	5159	2d81fa09588125cc08482d4e0dbe25d09a64193a4d7dddc58951b523b1a4e6cd
+device/intel/project-celadon	??	pvhk4/audio/filesystem_config/config.fs	G05 Dell 生成产品 含 G06 音频配置	81	c8fbfcbbe12d40d5efe6df11bb03756ac9bf3fbdbe9c38b48803f69b5a397002
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/AndroidBoard.mk	G05 Dell 生成产品 含 G06 音频配置	6654	4505285ef04059bb6509d4a75f145d4514c438fc1413dfb2ed0b42be9a6b0ac7
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/ParameterFrameworkConfigurationPolicy.xml.in	G05 Dell 生成产品 含 G06 音频配置	624	f1f70d7db7e43a1bef68ba943c9d16aee23b564320f5ecfb5c8fdb10e586b3d4
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/README.md	G05 Dell 生成产品 含 G06 音频配置	517	82ef723963e40d5db2cae2d4d0261758c30282f1166cee07804deab2d5136bd1
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/PolicyConfigurableDomains.xml	G05 Dell 生成产品 含 G06 音频配置	705306	ba35174f84ff3660b90427995571c951d5ee934833041fab73b34cf90a2e576f
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_input_source.pfw	G05 Dell 生成产品 含 G06 音频配置	16924	64af0c2e9dc406dd9fe0390f9c7daf9c2ed02948c153a5662f4de976a9bf7178
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_accessibility.pfw	G05 Dell 生成产品 含 G06 音频配置	17517	d8727d2865807bab7810257860fc1b90e1267af84870fcee3cb3b0a49d5eba34
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_dtmf.pfw	G05 Dell 生成产品 含 G06 音频配置	17894	cd6262eccedd8efff726982aceeb3d09681e38ed4c58dd8fbf50fe8953d54738
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_enforced_audible.pfw	G05 Dell 生成产品 含 G06 音频配置	10730	46f3aa1083fa77ae162b4fb7bcdc3a9c8951be59973ce1f086316a4b4ec659fe
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_media.pfw	G05 Dell 生成产品 含 G06 音频配置	9621	94a20184e480d69c34e7fbc6d203f05132408344f7e58384e2f6bf6323937fda
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_phone.pfw	G05 Dell 生成产品 含 G06 音频配置	13902	c84bb2ebae538f1076049bee61115a0064291ff9916425f05372bb216f59a387
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_rerouting.pfw	G05 Dell 生成产品 含 G06 音频配置	8418	454a90b769e769d9d9b5402dfd426de1ab83355a450c3a0a64c91019d3b28567
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_sonification.pfw	G05 Dell 生成产品 含 G06 音频配置	14943	a0097364cf7280df3aaa48f1a271c41dea0291a75eddf942b8b3076e2f7e7fff
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_sonification_respectful.pfw	G05 Dell 生成产品 含 G06 音频配置	17379	f0991e31fe4c1a3dbe46b4c7591fa7b53d304367837b9a97d934951e6f345820
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/device_for_strategy_transmitted_through_speaker.pfw	G05 Dell 生成产品 含 G06 音频配置	1087	3dd5eee2d12a8d58ee5aeae13b31ec807cb9eb749fe21d5bc5d8e40bda837fb1
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/strategy_for_stream.pfw	G05 Dell 生成产品 含 G06 音频配置	1129	4f66634946e20e7e2af357e19d5b16f9b831c93c42c03c453358bea1f0db4b06
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/strategy_for_usage.pfw	G05 Dell 生成产品 含 G06 音频配置	1979	811605e0380cdbe50146692059429447b279d6fd0bf5e2e0c65601c416b2e25d
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Settings/volumes.pfw	G05 Dell 生成产品 含 G06 音频配置	1418	d5a971b2f7a9afbff4bb827df27bd4113089750f9274d7563a0dc5ac0a5c8297
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/SettingsNoInput/device_for_input_source.pfw	G05 Dell 生成产品 含 G06 音频配置	6199	9c8ebde3eb7e1e3abde4fd6a3e59f55dca9a3c0cab9cfe4dcdb31c8395933f41
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/SettingsNoOutput/device_for_strategies.pfw	G05 Dell 生成产品 含 G06 音频配置	5346	c504a9d9150e267094b4a1aab2a334063031a470c37a5200e35689e8cb6b09aa
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Structure/PolicyClass.xml	G05 Dell 生成产品 含 G06 音频配置	253	4493a9aecd0b429f3955c59447fce4f6ce9ad0130d54704f69924f1f2cfad2f4
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Structure/PolicySubsystem-CommonTypes.xml	G05 Dell 生成产品 含 G06 音频配置	10851	e6682a35b536c9dd0e9e2eb4662eee2a601b3bb785a936ccb34a6cada681c966
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/Structure/PolicySubsystem.xml	G05 Dell 生成产品 含 G06 音频配置	9189	f57dc10e015cb7274d41d8648b92c7868e842ff225c293270a18da7545bcf3cc
+device/intel/project-celadon	??	pvhk4/audio/reference_configurable_audio_policy/policy_criteria.txt	G05 Dell 生成产品 含 G06 音频配置	1689	c3348f63c90be98f7907b93dd3cca9a820b631980d3e6a7e13343faf275b1a04
+device/intel/project-celadon	??	pvhk4/audio/sepolicy/file_contexts	G05 Dell 生成产品 含 G06 音频配置	66	877b9e04fd68633fb8ee57213c72186af00fc1063d06bd5f536cd373927363f6
+device/intel/project-celadon	??	pvhk4/auto_switch_pt_usb_vms.sh	G05 Dell 生成产品 含 G06 音频配置	530	6908c76cc87df777f4e38c5459f10a357d65d5cf9f5034c218709f667251457c
+device/intel/project-celadon	??	pvhk4/bldr_utils.img	G05 Dell 生成产品 含 G06 音频配置	31457280	dd81f93c8a685aab73db5c36b588c01a04f96dc9d0593abf7df0926eb6a414de
+device/intel/project-celadon	??	pvhk4/cam_sharing/0001-Netlink-sync.patch	G05 Dell 生成产品 含 G06 音频配置	5931	955b9c49cd5b8fc2cc35f71d2e0f026aba4abe2390300734aec142e4f76d5563
+device/intel/project-celadon	??	pvhk4/cam_sharing/IntelCameraService	G05 Dell 生成产品 含 G06 音频配置	849944	697dbafb44d567d07d816330f0af9a028c37c0048126e050587ea68392b094d6
+device/intel/project-celadon	??	pvhk4/cam_sharing/virtualcamera.service	G05 Dell 生成产品 含 G06 音频配置	391	a9991e3ee176fbb7befbec6b94af29201576a9a610690be07e084d0fd60dcbc0
+device/intel/project-celadon	??	pvhk4/check_lowmem.sh	G05 Dell 生成产品 含 G06 音频配置	236	84cd7b5aaabeb78a17a7e2ddeef1c96f7f517221e5adea4047337e7ed67728c9
+device/intel/project-celadon	??	pvhk4/compatibility_matrix.xml	G05 Dell 生成产品 含 G06 音频配置	205	7f4b6d6ae4488dbaef5999d0057f78c75849f8229da715ac72af474567f09486
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/aaos_diffconfig	G05 Dell 生成产品 含 G06 音频配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/caas_diffconfig	G05 Dell 生成产品 含 G06 音频配置	27	fbe29bde876f5d39a397615f30365ec6bca8c7f552ec0ffd51dbd53f06421ba9
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/debug_diffconfig	G05 Dell 生成产品 含 G06 音频配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/qnx_diffconfig	G05 Dell 生成产品 含 G06 音频配置	79	24a563120ca10fd4baa9ce4c704eaeba9fda61bf14ef88c4dfdb0b105909a20f
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/virt_diffconfig	G05 Dell 生成产品 含 G06 音频配置	847	dbf0052ea67a4230fce122e9c03e481b37f94ac40144039ad42da21251a43843
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2023/x86_64_defconfig	G05 Dell 生成产品 含 G06 音频配置	216393	f02108470791d0de254f5b6a1f43562347dee7ebbdb91759c742bb94aa3e1a87
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/aaos_diffconfig	G05 Dell 生成产品 含 G06 音频配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/avf_disable_diffconfig	G05 Dell 生成产品 含 G06 音频配置	665	5dec217ab6e54913453808b61e453e879214fa7ba523e5365bad1a1d330661c9
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/caas_diffconfig	G05 Dell 生成产品 含 G06 音频配置	335	2229792740116052bbc445739dc9ee7409a61d75c666408777e6f1252c984acb
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/debug_diffconfig	G05 Dell 生成产品 含 G06 音频配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/virt_diffconfig	G05 Dell 生成产品 含 G06 音频配置	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	pvhk4/config-lts/linux-intel-lts2024/x86_64_defconfig	G05 Dell 生成产品 含 G06 音频配置	226068	5ed959435aa0a502cacd2fc7812ffb77065fdc05616d62523913d0e60f030aca
+device/intel/project-celadon	??	pvhk4/config-lts/lts2023-chromium/caas_diffconfig	G05 Dell 生成产品 含 G06 音频配置	362	bd8a9848025c77204521b80732335c6e8e035dfa345d88b9e5790dce68f80ad3
+device/intel/project-celadon	??	pvhk4/config-lts/lts2023-chromium/debug_diffconfig	G05 Dell 生成产品 含 G06 音频配置	2480	83c0aaf40a7858f44ffcef461a13de442719ee7e19d4b7051efe9677f0cd69e7
+device/intel/project-celadon	??	pvhk4/config-lts/lts2023-chromium/virt_diffconfig	G05 Dell 生成产品 含 G06 音频配置	698	26f658fa68c2b9a58e295a16b03600d210390cab232a8ff0a737b0b88e0dc9d0
+device/intel/project-celadon	??	pvhk4/config-lts/lts2023-chromium/x86_64_defconfig	G05 Dell 生成产品 含 G06 音频配置	216516	125fbefd1a5d84cdddc23c37d8a697870b70bdb4c3b0991d785e1b1121256486
+device/intel/project-celadon	??	pvhk4/config-lts/lts2024-android/aaos_diffconfig	G05 Dell 生成产品 含 G06 音频配置	513	8337ad670e1d5bb8652d91aa3e894b579d7770a95bd0616742c66155b9351135
+device/intel/project-celadon	??	pvhk4/config-lts/lts2024-android/caas_diffconfig	G05 Dell 生成产品 含 G06 音频配置	330	b5f36f2615e6975c4cface0d85d06d77aa8e2c7e4096f931678431a8942ac07e
+device/intel/project-celadon	??	pvhk4/config-lts/lts2024-android/debug_diffconfig	G05 Dell 生成产品 含 G06 音频配置	2149	f325f2aa379c7121bda7ab19ab45771ec110af4505c9613c52f75c89997bd932
+device/intel/project-celadon	??	pvhk4/config-lts/lts2024-android/virt_diffconfig	G05 Dell 生成产品 含 G06 音频配置	727	3687692766636bccfaf6ed4a02067f9eb15e92cc61268f7d22a4dea2ab99e2ac
+device/intel/project-celadon	??	pvhk4/config-lts/lts2024-android/x86_64_defconfig	G05 Dell 生成产品 含 G06 音频配置	222785	70a98bfba0da774191d7cc62701a89ea89e65dc18ea61475846071cc9836363b
+device/intel/project-celadon	??	pvhk4/device.mk	G05 Dell 生成产品 含 G06 音频配置	40283	3de9237fc89c848772d75cba0c58b8a963f609815f6d419248bebef9f1f295aa
+device/intel/project-celadon	??	pvhk4/extra_files/abota-fw/update_ifwi_ab.sh	G05 Dell 生成产品 含 G06 音频配置	575	5f756a9c6b549ad854cb6f3302352e7e9ea824194fa5dde8d8b549a14aefeb85
+device/intel/project-celadon	??	pvhk4/extra_files/abota-fw/update_ifwi_boot.sh	G05 Dell 生成产品 含 G06 音频配置	2115	50408c3330d09c0e7cab0726eef7a405c0f0b4af5b9790ce25f57de14269669c
+device/intel/project-celadon	??	pvhk4/extra_files/abota-fw/upgrade_o/fw_update.sh	G05 Dell 生成产品 含 G06 音频配置	2080	6d3158b64a11c550222626021ebdedaf14e15a20765281ec5e5f62a072358b3e
+device/intel/project-celadon	??	pvhk4/extra_files/abota-fw/upgrade_o/updater_ab.sh	G05 Dell 生成产品 含 G06 音频配置	382	fab156fbfe69cde0c289eaa5b5b46623e91bad4f9b073a16df5dc49a5510e06a
+device/intel/project-celadon	??	pvhk4/extra_files/acpio-partition/dummy-ssdt.asl	G05 Dell 生成产品 含 G06 音频配置	499	d0d2c3c44dc5d0ff2e03d3e9d7e4d37be6f78595011068af71c795b66c592ab1
+device/intel/project-celadon	??	pvhk4/extra_files/audio/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	393	920ff11d51aec4d69ffb813da8e3d64c42d98302d116c3b9c3bc7fe030844427
+device/intel/project-celadon	??	pvhk4/extra_files/audio/load_sof_audio.sh	G05 Dell 生成产品 含 G06 音频配置	1175	860e1b22e932717ef05c800c15a93016385721d2d25536ff08713a947ce36518
+device/intel/project-celadon	??	pvhk4/extra_files/avx/checkavx.sh	G05 Dell 生成产品 含 G06 音频配置	223	9b8a9fb6b613599aa0909408e8d60c40b55be09cff99dbab4732a4375403bc6e
+device/intel/project-celadon	??	pvhk4/extra_files/bluetooth/android.hardware.telephony.automotive.xml	G05 Dell 生成产品 含 G06 音频配置	858	d23a6632728e60d2659c04fc1da6f53955a0bf1138739cd349ed39d0aa15b26f
+device/intel/project-celadon	??	pvhk4/extra_files/boot-arch/set_soc_prop.sh	G05 Dell 生成产品 含 G06 音频配置	301	6f8a0419ff3eac294421aa0cd58f4a05bf2763a42f20581fe8ad62a751a971d3
+device/intel/project-celadon	??	pvhk4/extra_files/boot-arch/startup.nsh	G05 Dell 生成产品 含 G06 音频配置	415	f2e1897b9ce2a9b2b6917b47dfa1dd9a3756b6514fb8aa4a2945d419282febb6
+device/intel/project-celadon	??	pvhk4/extra_files/boot-arch/update_ifwi_ab.sh	G05 Dell 生成产品 含 G06 音频配置	1760	faf7310b79f083346a646c7eeebe9d07e841c6770e2c746229fdf99f4b7edae9
+device/intel/project-celadon	??	pvhk4/extra_files/camera-ext/external_camera_config.xml	G05 Dell 生成产品 含 G06 音频配置	2268	dba2c2b30fe21ff5cf64e8be7ce8b124ebbba60bdc1577b337f34104651bcc3d
+device/intel/project-celadon	??	pvhk4/extra_files/camera-ext/media_profiles_V1_0.xml	G05 Dell 生成产品 含 G06 音频配置	62137	e4116708c1691a2e90926e4ec94b0180173104a93af90cea21309a825602427e
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	1430	ef4ce9e316fc9fdbc17eabbb38b48ea66407b5d2e14617a6d3cf21a69f88b1c8
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs.xml	G05 Dell 生成产品 含 G06 音频配置	751	30644103852a95277fd849295a63df04c05fe90febe24535ce3e4016626f7e11
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_c2.xml	G05 Dell 生成产品 含 G06 音频配置	751	30644103852a95277fd849295a63df04c05fe90febe24535ce3e4016626f7e11
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_c2_gen12.xml	G05 Dell 生成产品 含 G06 音频配置	8339	9ddc3448d145699ec54e0dc015174bc75b951121c9d60dcde21131c0c87ca3fa
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_gen13.xml	G05 Dell 生成产品 含 G06 音频配置	757	3e6615ac6b064a732cb00fe09fcac7a79f780db69df3d975610d137a24c77a7d
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_intel_c2_video.xml	G05 Dell 生成产品 含 G06 音频配置	7075	abfa4a299bafc3947244af89d87a575c04a4ad3f2469be1b02977cb4da605f55
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_intel_c2_video_gen13.xml	G05 Dell 生成产品 含 G06 音频配置	7016	b17bd8d382a05e51e9a0dabb5770f52dc3016e71ec29256bbf16118a126be6df
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_performance_c2_adl.xml	G05 Dell 生成产品 含 G06 音频配置	9663	3b77fd16750a12113c6dcdecff571f5b0a2c7488b8ff9b8ad9f6fae3c68d232b
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_codecs_performance_c2_tgl.xml	G05 Dell 生成产品 含 G06 音频配置	8408	a81f211ec4823acd05ea92f67f677cf3d74698fc836e73fbcefd3afd88b15081
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_profiles_1080p.xml	G05 Dell 生成产品 含 G06 音频配置	62139	473012686880753429bb39fd7408d0a0a801f735a649de00df1ed7bc2d480a02
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/media_profiles_caas.xml	G05 Dell 生成产品 含 G06 音频配置	18661	cb93137a069a3d8ba2b73abf99cf161ebad91784de3bbaab0e482a868f0f4181
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/mfx_c2_store.conf	G05 Dell 生成产品 含 G06 音频配置	413	17bb431b2f72d18b62d82dfd3da07f18ac0821501093bb7e7e032619d5833ea7
+device/intel/project-celadon	??	pvhk4/extra_files/codec2/mfx_c2_store_gen13.conf	G05 Dell 生成产品 含 G06 音频配置	462	edcd70429e5cffa579da7082c89174ad061d6343d87427b927674c9104c8b365
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	744	7642e7de68f10ea51c7272ff8a85d06b09ee2dc61e8b62c596aea76f4e38c699
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_gen12.xml	G05 Dell 生成产品 含 G06 音频配置	3285	4aa38e04062d7c8d57a9ab36ad425177f70cb877a0a718f4d95577ce1e896ce4
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_gen9.xml	G05 Dell 生成产品 含 G06 音频配置	3285	4aa38e04062d7c8d57a9ab36ad425177f70cb877a0a718f4d95577ce1e896ce4
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_performance_adl.xml	G05 Dell 生成产品 含 G06 音频配置	12094	4f36411dab10e4c270bbc85a2ef513f5eff40306d0ebb0b46273f14594f99fa0
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_performance_cml.xml	G05 Dell 生成产品 含 G06 音频配置	7250	b62dc03a7a0e2fa1e9b33d10bf63508e1379976aa64d0ccbf5937008959b1af4
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_performance_tgl.xml	G05 Dell 生成产品 含 G06 音频配置	7364	6925ef6e42fdb405d9ccdf51bda87d7e521d7fcfa9bdba2080ead082e3cfdea8
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_codecs_vp9.xml	G05 Dell 生成产品 含 G06 音频配置	3674	c118e14d6ac059d8ebfb4f341adfdf154b670df5dc3b3ada34b91ff5941c8c42
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_profiles.xml	G05 Dell 生成产品 含 G06 音频配置	18331	7b51454b48f8c032f0b521c49b77fe8096fb640d490818e665da29ae49da8c98
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/media_profiles_1080p.xml	G05 Dell 生成产品 含 G06 音频配置	18759	e50f83f22095be21b0f1e00ec5020e5260234104eeeaef60836c7af6930d8c63
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/mfx_omxil_core.conf	G05 Dell 生成产品 含 G06 音频配置	13	94f59a48294d99f8d9b7632cd5a1742670c7735fe37ec7c555aab939b635fdde
+device/intel/project-celadon	??	pvhk4/extra_files/codecs/mfx_omxil_core_vp9.conf	G05 Dell 生成产品 含 G06 音频配置	62	2b086792c9609a52ba35ce18e49da108102aa8c7313f7a76cea772cb7e48be78
+device/intel/project-celadon	??	pvhk4/extra_files/debug-crashlogd/init.crashlogd.rc	G05 Dell 生成产品 含 G06 音频配置	2159	50603105914d0fad9e49f0f6b3c4edd2ec494c00f62f9c899e63422734e719a7
+device/intel/project-celadon	??	pvhk4/extra_files/ethernet/load_eth_modules.in	G05 Dell 生成产品 含 G06 音频配置	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+device/intel/project-celadon	??	pvhk4/extra_files/firststage-mount/config.asl	G05 Dell 生成产品 含 G06 音频配置	1934	a08ed9627962f30d06c6c0139dbf12111282d6949d7f64aff532aa6712c5a51a
+device/intel/project-celadon	??	pvhk4/extra_files/graphics/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	1559	06bfba59da486da75fb74a43605c5414e07ce3ef3457eb37871ea6d2b22da4bd
+device/intel/project-celadon	??	pvhk4/extra_files/graphics/drirc	G05 Dell 生成产品 含 G06 音频配置	503	65f16afae5b3bc38484508dd8102466975d6c4fa02b8d0a8cb0a1c4a476c51c0
+device/intel/project-celadon	??	pvhk4/extra_files/graphics/intel.icd	G05 Dell 生成产品 含 G06 音频配置	26	1be8086915680f33757880f1440a01369a2a14c9ef02fbe1a74306dfba882fea
+device/intel/project-celadon	??	pvhk4/extra_files/intel_prop/intel_prop.cfg	G05 Dell 生成产品 含 G06 音频配置	633	4ba9062b4dc1a7b5bc02465329c48dcb2b07d8d4de0d19f7400df1091890c2be
+device/intel/project-celadon	??	pvhk4/extra_files/kernel/load_kernel_modules.in	G05 Dell 生成产品 含 G06 音频配置	124	f66e20471dfb1c10da6e4980348c1a3372e4d77da56030725d7c63fb2bbd0550
+device/intel/project-celadon	??	pvhk4/extra_files/media/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	531	471af598ef6322384cf7d4b979d2a5146664ee83059a957c95cf5535a91a8e3e
+device/intel/project-celadon	??	pvhk4/extra_files/media/igfx_user_feature_next.txt	G05 Dell 生成产品 含 G06 音频配置	85	ba7d32e086f215b01da41581b55abe755e9bf8e623be81c1c5ab4809dcbe7ee6
+device/intel/project-celadon	??	pvhk4/extra_files/power/android_pm_tune.sh	G05 Dell 生成产品 含 G06 音频配置	284	ea44c4dbe6f557ff4f7222386fe62f2344b4d2666b59443e6c4c33d08b9d50f4
+device/intel/project-celadon	??	pvhk4/extra_files/power/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	387	9484cd6866ebc61cd988f353b52d63200a6a164695adfa996ffccc25e60e5ed2
+device/intel/project-celadon	??	pvhk4/extra_files/public-libraries/public.libraries.txt	G05 Dell 生成产品 含 G06 音频配置	117	bf724c48d22a1ff10e79d1fdc1111601692ab9dd76d0133860b2dca3cf4131ea
+device/intel/project-celadon	??	pvhk4/extra_files/sensors/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	182	cd3f16bbf3c59c68936c9eeebb9538c8aaeab63b65f745c0aabc0b64ce4c8222
+device/intel/project-celadon	??	pvhk4/extra_files/slot-ab/postinstall.sh	G05 Dell 生成产品 含 G06 音频配置	138	abb3e7234a7005947dae2eeaef6acfe28b4b6433b74c3c1d41736ac511f2fd64
+device/intel/project-celadon	??	pvhk4/extra_files/suspend/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	169	6f54046d500acb84f7c34e72cca7a2192974b05f3f9b11ad5b88e78ae9447478
+device/intel/project-celadon	??	pvhk4/extra_files/tee/load_trusty_modules.in	G05 Dell 生成产品 含 G06 音频配置	509	7974d9af68a1b01d0028fc4ecb7041e6c03008f112fa8bdcca2c161331bdb625
+device/intel/project-celadon	??	pvhk4/extra_files/tee/trusty_project-celadon.mk	G05 Dell 生成产品 含 G06 音频配置	2064	8a558f7e2fd44c4717460db57cfcc2dd4930e2fe7d63e4e98cbd6e86005596b1
+device/intel/project-celadon	??	pvhk4/extra_files/thermal/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	191	c409f6aaf8ad1701d4f0acbe8d3895f9ac56c16d7d73e1bee8b90efac7a2f6f9
+device/intel/project-celadon	??	pvhk4/extra_files/trusty/load_trusty_modules.in	G05 Dell 生成产品 含 G06 音频配置	509	7974d9af68a1b01d0028fc4ecb7041e6c03008f112fa8bdcca2c161331bdb625
+device/intel/project-celadon	??	pvhk4/extra_files/trusty/trusty_project-celadon.mk	G05 Dell 生成产品 含 G06 音频配置	2064	8a558f7e2fd44c4717460db57cfcc2dd4930e2fe7d63e4e98cbd6e86005596b1
+device/intel/project-celadon	??	pvhk4/extra_files/usb-gadget/auto_hal.in	G05 Dell 生成产品 含 G06 音频配置	362	f0b332bc1b410665b43fc3f8e83d41d402552686be21c15b32f4534192a8daaf
+device/intel/project-celadon	??	pvhk4/extra_files/usb-init/load_usb_modules.in	G05 Dell 生成产品 含 G06 音频配置	247	5a2f1e3f460a0e2f61b7d3b3f862778475c7e499b22c8c9d911bbeda67af409c
+device/intel/project-celadon	??	pvhk4/extra_files/usb-otg-switch/usb_otg_switch.sh	G05 Dell 生成产品 含 G06 音频配置	1108	e73ca5905814726c0d0aed352243ebf8416d3d60dc6fd426b4f81c3ceddd6d4b
+device/intel/project-celadon	??	pvhk4/extra_files/vendor-partition/mkshrc_recovery	G05 Dell 生成产品 含 G06 音频配置	484	99b30908896ccf0d0adff97048bf0f13671c4dd8c7280603b90e40be912a07c3
+device/intel/project-celadon	??	pvhk4/extra_files/vendor-partition/sh_recovery	G05 Dell 生成产品 含 G06 音频配置	680640	35dae63fb5c186662177bc7fbb0d7f7aa008ab1c6ec45b360d04b3bed11d7bfe
+device/intel/project-celadon	??	pvhk4/extra_files/vendor-partition/toolbox_recovery	G05 Dell 生成产品 含 G06 音频配置	893976	f7ce73bfec6a3a7c593eee48ce14b45f0d15b4d62977a24d6b24a4c88bef7971
+device/intel/project-celadon	??	pvhk4/extra_files/wlan/load_iwl_modules.sh	G05 Dell 生成产品 含 G06 音频配置	287	9735ec0d491f5b85a78d42672818586efde4af07dc7c594be19eb4d393a2947a
+device/intel/project-celadon	??	pvhk4/file_share.sh	G05 Dell 生成产品 含 G06 音频配置	221	d0323919c5e070206cef0251d898b49bd74983bf451e5c048e960b8b48ca05db
+device/intel/project-celadon	??	pvhk4/findall.py	G05 Dell 生成产品 含 G06 音频配置	2921	f6fa75f6b00bce4161cba6928db7654cc62ee62a135da2f6ab62f5113cd0891e
+device/intel/project-celadon	??	pvhk4/flash_cmd.sh	G05 Dell 生成产品 含 G06 音频配置	2068	3ebce0352dd4f543bbb6e10ec0e29741e4a104fceee988464f63511835bf8d4c
+device/intel/project-celadon	??	pvhk4/flashfiles.ini	G05 Dell 生成产品 含 G06 音频配置	9871	e5b4a72e8d8db19e214f19c464fc68bd5ffee21df56ee0f35d0b27fb9bdf76f0
+device/intel/project-celadon	??	pvhk4/framework_compatibility_matrix.xml	G05 Dell 生成产品 含 G06 音频配置	321	14f7f7b26517d323420240b1bc3ba2b91846de8003b58eb29821774fe3595a54
+device/intel/project-celadon	??	pvhk4/framework_manifest.xml	G05 Dell 生成产品 含 G06 音频配置	3871	d8a32c80cf18b1f65f4cbbcf022d2b85ca5e63898a6cc581d37bc3460e838fc1
+device/intel/project-celadon	??	pvhk4/fstab	G05 Dell 生成产品 含 G06 音频配置	5013	0c6f1553a7fc35c0ce351381c7f5bc569c177f9565e618beb9b4c9d9228576cd
+device/intel/project-celadon	??	pvhk4/fstab.recovery	G05 Dell 生成产品 含 G06 音频配置	4496	6ff7a23c5dee27a2eec8e3de2310d4f2943e2c1f11586607acc4cf104f4df1aa
+device/intel/project-celadon	??	pvhk4/gpt.ini	G05 Dell 生成产品 含 G06 音频配置	3096	32f6626a07257744300415a07cdf3311e339b2c912c021dae0bbc1f2f1178a39
+device/intel/project-celadon	??	pvhk4/guest_pm_control	G05 Dell 生成产品 含 G06 音频配置	7336	1b1f6984d7ba555b9a7cd756885a0cd94e12dc9b5f94f62f7c4b535c7ffb4a46
+device/intel/project-celadon	??	pvhk4/init.avf.rc	G05 Dell 生成产品 含 G06 音频配置	346	e81690de83ce042e92dc5a1bd2ce44b052c9abb519993a9084e7fc40143ddf7d
+device/intel/project-celadon	??	pvhk4/init.rc	G05 Dell 生成产品 含 G06 音频配置	30195	6ad14f7fceffc6aad20e9e5f085539fa8c720271babba35de5e42b1ab6d53ae4
+device/intel/project-celadon	??	pvhk4/init.recovery.rc	G05 Dell 生成产品 含 G06 音频配置	5012	29288cb85639dd2f57078335e3f61090e9b9b4ccfe57787ef56f163cf9c65813
+device/intel/project-celadon	??	pvhk4/intel-thermal-conf.xml	G05 Dell 生成产品 含 G06 音频配置	8765	4c400e33b47d2d547fc80bf3b17d1084bb9e66d06dab9d6326494468a5347287
+device/intel/project-celadon	??	pvhk4/manifest.xml	G05 Dell 生成产品 含 G06 音频配置	1209	efe613619886de1e929447f6844404b314d1c41635937a9f37882ba8f526b735
+device/intel/project-celadon	??	pvhk4/mixins.spec	G05 Dell 生成产品 含 G06 音频配置	3736	54846e6c8390720a85406c5b3de8ab5208c27ad6d4d0a2b42d4dde9f076653cf
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/core/res/res/values/config.xml	G05 Dell 生成产品 含 G06 音频配置	9679	ea7fcf08db8895c0766915803f59ee92c8309b70b607214269548a1405dcff64
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/core/res/res/values/strings.xml	G05 Dell 生成产品 含 G06 音频配置	219	a7415d906886ebc7721c33b7947a1451d49f9e5af4c4dafba67df4397b4ddc6c
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/core/res/res/values/symbols.xml	G05 Dell 生成产品 含 G06 音频配置	81	3969ae66e7179530c1990229968338e9c9e83b29055a9c5fc81bea95802182ac
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/core/res/res/xml/power_profile.xml	G05 Dell 生成产品 含 G06 音频配置	9184	6e5bef269f081ebeed282f42b0ff18f499c18776967f711860b31a23f43322ff
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml	G05 Dell 生成产品 含 G06 音频配置	1163	dd25fb176f213fd31411f531e90004263e07e0c54233f8a86159fc50507da7a8
+device/intel/project-celadon	??	pvhk4/overlay/frameworks/base/packages/SystemUI/res/values/config.xml	G05 Dell 生成产品 含 G06 音频配置	1210	1fb479059a43e2957ad343b452272cf56f375d7aa83d23e066548b7e3e034aec
+device/intel/project-celadon	??	pvhk4/overlay/packages/apps/Bluetooth/res/values/config.xml	G05 Dell 生成产品 含 G06 音频配置	1314	0ae3b37207d682a7450a660d78d5277c9f0181fdbecd3f8e0e222854d310acfd
+device/intel/project-celadon	??	pvhk4/permissions/caas_feature_overrides.xml	G05 Dell 生成产品 含 G06 音频配置	203	7f2e391c30ae7aa041024221065d886e17640bf59f6ad1f174f49822b924679b
+device/intel/project-celadon	??	pvhk4/pvhk4.mk	G05 Dell 生成产品 含 G06 音频配置	3500	043652b19caa6acafe9b16baed0290bd20a8d96b3ef9c7463609713c0143fa28
+device/intel/project-celadon	??	pvhk4/pvhk4_diffconfig	G05 Dell 生成产品 含 G06 音频配置	695	cd04241eece7d5a8bb674b8a22ab3bafbb22b569519cdb406cf59019c2690cd3
+device/intel/project-celadon	??	pvhk4/setup_audio_host.sh	G05 Dell 生成产品 含 G06 音频配置	1195	e2081c0295a2d8d2169ded1ecabc8d3df02953a8c3576df7ee52a1e5412464a7
+device/intel/project-celadon	??	pvhk4/sof_audio/configure_sof.sh	G05 Dell 生成产品 含 G06 音频配置	2116	5d8f8be66a953c024ca0eaf122735c1570648654286474ebe413b52904567c44
+device/intel/project-celadon	??	pvhk4/system.prop	G05 Dell 生成产品 含 G06 音频配置	1499	8b884674a64da15c634c400dc53f54a707346a5214b2f824c57362b288b8051d
+device/intel/project-celadon	??	pvhk4/thermald.service	G05 Dell 生成产品 含 G06 音频配置	305	87dbef8c3e950ea5ad8adb0a5c3b00ad56c0c22d7bbef9aa9e6c378a58408a7a
+device/intel/project-celadon	??	pvhk4/ueventd.rc	G05 Dell 生成产品 含 G06 音频配置	3712	979b32d86fb4dabfa7bd1883d05baa598df4bf5a20e48e1f54b8c19851e5009d
+device/intel/project-celadon	??	pvhk4/wakeup.py	G05 Dell 生成产品 含 G06 音频配置	1021	417bd21d2ddd354363308b70d014051ebe96fb7b22b93646561dd034cd2fd697
+hardware/intel/kernelflinger	 M	libkernelflinger/lib.c	G09 UEFI 调试改动 暂缓	49514	4277a3eb7bde47d807ffa6f31e649015d41a4961c14db16fd5eba19069d4f6e3
+hardware/interfaces	 M	audio/aidl/default/ModulePrimary.cpp	G07 AIDL 音频 HAL	7698	a566437f28b4e94f054daed8baf0526de6c28cfac2e6cc1a0e0ea7b0862bdb54
+hardware/interfaces	 M	audio/aidl/default/alsa/StreamAlsa.cpp	G07 AIDL 音频 HAL	14877	37dae3e45c078e386362a98a12071c17cd82e5cc56d02854a1c887bf2e8a7e47
+hardware/interfaces	 M	audio/aidl/default/include/core-impl/StreamAlsa.h	G07 AIDL 音频 HAL	3403	a3e75217a21f8b11492c4ce88faec7a965a62f39a1cb5e7fd9951a13d73369d2
+hardware/interfaces	 M	audio/aidl/default/include/core-impl/StreamPrimary.h	G07 AIDL 音频 HAL	5098	1e8caa68f69e809faaa7f58cf2124192b84fd4ca1e300c373371aa6a43e5d599
+hardware/interfaces	 M	audio/aidl/default/primary/PrimaryMixer.h	G07 AIDL 音频 HAL	3685	2ea741ebce3e5119119fe135fae0637b671bc34098baa86b2fffa3b65878aa7f
+hardware/interfaces	 M	audio/aidl/default/primary/StreamPrimary.cpp	G07 AIDL 音频 HAL	18357	e540513b15ccb430338cb69b2dafd929ab34a17d1f2112f3fd6394b86f35ee68
+kernel/linux-intel-lts2024	 M	sound/soc/codecs/rt712-sdca-sdw.c	G08 Dell 插孔 runtime PM	16230	4708c18df78ca661ed334bccef2d8221ae6ba5f3f5c9cb94f2097168f3468d6d
+vendor/intel/hardware/interfaces	 M	thermal/2.0/Thermal.cpp	G10 温控误输入 暂缓	24347	fe9286b75d7eee8588854945b997d8f47ff1ee835c51adcd27f2d8f6d2e3cf48
+vendor/intel/utils_vertical	 M	autopatch.sh	G01 构建补丁工具	17617	85585f5c400a34ed7f9c84e0a08445dc374a3cf569dfbec758b7f2404294da58
+vendor/intel/utils_vertical	 M	vendorsetup.sh	G01 构建补丁工具	4068	9e9c4a04bae6f4ca0254a4e0c91ba02215ac685ee575bdb2afba40f1a541ee16
+vendor/intel/utils_vertical	??	patch_identity.py	G01 构建补丁工具	2453	6dd3fbd993d10e6b459eeb5b359be7335fce6f7b41c21cddc3c446b85e6c0b39
+vendor/intel/utils_vertical	??	tests/test_autopatch.py	G01 构建补丁工具	12213	87154bee279096b03c27fb4fff0e223c8c78a9e3aa55d210a8fc332043063c0b
