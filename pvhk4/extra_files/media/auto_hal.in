@@ -1,0 +1,25 @@
+is_intel_gpu_exist() {
+	local found=0
+	for f in /sys/class/drm/card*; do
+		if [ ! -e "$f"/device/vendor ]; then
+			continue
+		fi
+		local vendor=$(cat "$f"/device/vendor)
+		if [ "$vendor" = "0x8086" ]; then
+			found=1
+			break
+		fi
+	done
+	echo $found
+}
+
+update_video_codec_prop() {
+	if [ "$(is_intel_gpu_exist)" = "1" ]; then
+		echo "Using Intel hardware codec"
+		setprop vendor.intel.video.codec hardware
+	else
+		echo "Using software codec"
+		setprop vendor.intel.video.codec software                
+	fi
+}
+update_video_codec_prop
