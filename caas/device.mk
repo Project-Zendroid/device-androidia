@@ -18,7 +18,7 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, \
     $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 $(call inherit-product, \
-    $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
+    $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
 PRODUCT_PACKAGES += snapuserd_ramdisk
 
 SUPER_IMG_IN_FLASHZIP := true
@@ -32,9 +32,8 @@ PRODUCT_PACKAGES += \
     libavb \
     update_engine_sideload \
     avbctl \
-    android.hardware.boot@1.2-impl-intel \
-    android.hardware.boot@1.2-impl-intel.recovery \
-    android.hardware.boot@1.2-service \
+    android.hardware.boot-service.intel \
+    android.hardware.boot-service.recovery \
     bootctrl.intel \
     bootctrl.intel.recovery
 
@@ -49,6 +48,7 @@ PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/slot-ab/postinstall.sh:recovery/
 ##############################################################
 # Source: device/intel/mixins/groups/boot-arch/project-celadon/product.mk
 ##############################################################
+
 TARGET_UEFI_ARCH := x86_64
 
 # Android Kernelflinger uses the OpenSSL library to support the
@@ -107,11 +107,10 @@ PRODUCT_PACKAGES += \
     wpa_cli \
     iw \
     TetheringConfigOverlay \
-    TetheringConfigOverlayGsi \
-    ServiceConnectivityResourcesConfigOverlay
+    TetheringConfigOverlayGsi
 
 PRODUCT_PACKAGES += \
-    android.hardware.wifi@1.0-service
+    android.hardware.wifi-service
 
 #copy iwlwifi wpa config files
 PRODUCT_COPY_FILES += \
@@ -123,7 +122,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.ipsec_tunnels.xml:vendor/etc/permissions/android.software.ipsec_tunnels.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:vendor/etc/permissions/android.hardware.wifi.passpoint.xml
 
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.wifi.rtt.xml:vendor/etc/permissions/android.hardware.wifi.rtt.xml
+
 PRODUCT_PACKAGE_OVERLAYS += $(INTEL_PATH_COMMON)/wlan/overlay-disable_keepalive_offload
+
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/wlan/load_iwl_modules.sh:vendor/bin/load_iwl_modules.sh
 ##############################################################
 # Source: device/intel/mixins/groups/kernel/gmin64/product.mk.1
 ##############################################################
@@ -133,9 +137,46 @@ TARGET_KERNEL_ARCH := x86_64
 # Source: device/intel/mixins/groups/kernel/gmin64/product.mk
 ##############################################################
 
-KERNEL_MODULES_ROOT_PATH ?= vendor/lib/modules
+ifeq ($(TARGET_PREBUILT_KERNEL), true)
+ifeq ($(TARGET_BUILD_VARIANT),user)
+PREBUILT_KERNEL_ROOT := vendor/intel/utils_priv/kernel/prebuilts/6.6/client_x86_64/user
+else
+PREBUILT_KERNEL_ROOT := vendor/intel/utils_priv/kernel/prebuilts/6.6/client_x86_64/userdebug
+endif
+
+PRODUCT_COPY_FILES += \
+    $(PREBUILT_KERNEL_ROOT)/bzImage:kernel
+
+endif
+
+KERNEL_MODULES_ROOT_PATH ?= vendor_dlkm/lib/modules
 KERNEL_MODULES_ROOT ?= $(KERNEL_MODULES_ROOT_PATH)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.vendor.boot.moduleslocation=/$(KERNEL_MODULES_ROOT_PATH)
+##############################################################
+# Source: device/intel/mixins/groups/staticlocation/true/product.mk
+##############################################################
+# Location HAL vendor modules
+PRODUCT_PACKAGES += \
+    vendor.intel.location.hal
+
+# Location control service (AIDL Java bindings)
+PRODUCT_PACKAGES += \
+    vendor.intel.location-V1-java
+
+# SELinux policy
+PRODUCT_PACKAGES += \
+    vendor_hal_location_sepolicy
+
+# Location control test app prebuilt (privileged; lands in /system/priv-app)
+PRODUCT_PACKAGES += \
+    LocationControlTestPrebuilt
+
+# Privapp-permissions allowlist — must be on the same partition as the APK
+# (privileged: true without vendor:/product_specific: → /system/priv-app)
+# ro.control_privapp_permissions=enforce on user builds will strip
+# signature|privileged permissions unless an allowlist XML is present here.
+PRODUCT_COPY_FILES += \
+    vendor/intel/external/apps/LocationControlTest/privapp-permissions-com.android.locationcontroltest.xml:system/etc/permissions/privapp-permissions-com.android.locationcontroltest.xml
 ##############################################################
 # Source: device/intel/mixins/groups/sepolicy/enforcing/product.mk
 ##############################################################
@@ -151,9 +192,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += bluetooth.rfkill=1
 
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.0-service.vbt \
-    libbt-vendor \
-    android.hardware.bluetooth.audio-impl \
+    android.hardware.bluetooth-service.default.vbt 
 
 
 PRODUCT_PACKAGE_OVERLAYS += $(INTEL_PATH_COMMON)/bluetooth/overlay-tablet
@@ -197,9 +236,7 @@ PRODUCT_PACKAGES += \
 
 # Audio HAL
 PRODUCT_PACKAGES += \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio@7.1-impl \
-    android.hardware.audio@2.0-service
+    com.android.hardware.audio
 
 #Audio policy engine configuration files
 PRODUCT_COPY_FILES += \
@@ -213,10 +250,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/default/policy/a2dp_in_audio_policy_configuration_7_0.xml:vendor/etc/a2dp_in_audio_policy_configuration_7_0.xml \
     $(LOCAL_PATH)/audio/default/policy/r_submix_audio_policy_configuration.xml:vendor/etc/r_submix_audio_policy_configuration.xml \
     $(LOCAL_PATH)/audio/default/policy/usb_audio_policy_configuration.xml:vendor/etc/usb_audio_policy_configuration.xml \
-    $(LOCAL_PATH)/audio/default/policy/hdmi_audio_policy_configuration.xml:vendor/etc/hdmi_audio_policy_configuration.xml \
     $(LOCAL_PATH)/audio/default/policy/audio_policy_volumes.xml:vendor/etc/audio_policy_volumes.xml \
     $(LOCAL_PATH)/audio/default/policy/default_volume_tables.xml:vendor/etc/default_volume_tables.xml \
-    $(LOCAL_PATH)/audio/default/effect/audio_effects.xml:vendor/etc/audio_effects.xml
+    $(LOCAL_PATH)/audio/default/effect/audio_effects.xml:vendor/etc/audio_effects.xml \
+    $(LOCAL_PATH)/audio/default/effect/audio_effects_config.xml:vendor/etc/audio_effects_config.xml
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/default/mixer_paths_0.xml:vendor/etc/mixer_paths_0.xml \
@@ -258,7 +295,20 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += vndservicemanager
 
-PRODUCT_PACKAGES += ClipboardAgent
+PRODUCT_PACKAGES += SystemUpdaterSample
+
+# AVF (Android Virtualization Framework) - configurable via ENABLE_AVF (default: enabled).
+# Mutually exclusive with Trusty (TARGET_USE_TRUSTY); enable only one on a given build.
+ENABLE_AVF ?= true
+ifeq ($(ENABLE_AVF),true)
+# Enable full APEX with vm CLI, crosvm, virtualizationservice
+$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
+PRODUCT_PACKAGES += com.android.virt
+
+# AVF hypervisor capability properties for VirtualizationService
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init.avf.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.avf.rc
+endif
 
 # PRODUCT_PACKAGES += androidx.window.extensions \
 		    androidx.window.sidecar
@@ -267,18 +317,17 @@ PRODUCT_PACKAGES +=  \
                     android.hardware.usb-service.example \
                     camera.device@1.0-impl \
                     android.hardware.camera.provider@2.4-impl \
-                    android.hardware.graphics.mapper@4.0-impl.minigbm_intel \
                     android.hardware.graphics.allocator-service.minigbm \
-                    android.hardware.renderscript@1.0-impl \
-                    android.hardware.graphics.composer@2.4-service \
                     android.hardware.identity \
                     android.hardware.identity-service.example \
+                    android.hardware.composer.hwc3-service.drm
 
 
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.useautofastjni=true
 PRODUCT_PRODUCT_PROPERTIES += persist.adb.tcp.port=5555
 PRODUCT_PRODUCT_PROPERTIES += persist.sys.fuse.bpf.enable=true
+PRODUCT_PRODUCT_PROPERTIES += persist.settings.large_screen_opt.enabled=true
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.crypto.volume.metadata.method=dm-default-key \
@@ -290,8 +339,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.managed_users.xml:vendor/etc/permissions/android.software.managed_users.xml \
     frameworks/native/data/etc/android.software.secure_lock_screen.xml:vendor/etc/permissions/android.software.secure_lock_screen.xml
 
+# Suppress features not supported on this product
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/permissions/caas_feature_overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/caas_feature_overrides.xml
+
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/file_share.sh:$(TARGET_COPY_OUT_VENDOR)/bin/file_share.sh
-PRODUCT_COPY_FILES += vendor/intel/utils/bsp_diff/file_for_flashfile:$(PRODUCT_OUT)/LICENSE
+PRODUCT_COPY_FILES += vendor/intel/utils_vertical/bsp_diff/file_for_flashfile:$(PRODUCT_OUT)/LICENSE
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/auto_switch_pt_usb_vms.sh:$(PRODUCT_OUT)/scripts/auto_switch_pt_usb_vms.sh
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/findall.py:$(PRODUCT_OUT)/scripts/findall.py
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/sof_audio/configure_sof.sh:$(PRODUCT_OUT)/scripts/sof_audio/configure_sof.sh
@@ -310,36 +363,19 @@ PRODUCT_COPY_FILES += device/intel/common/host_scripts/guest_time_keeping.sh:$(P
 PRODUCT_COPY_FILES += device/intel/common/host_scripts/start_flash_usb.sh:$(PRODUCT_OUT)/scripts/start_flash_usb.sh
 PRODUCT_COPY_FILES += vendor/intel/fw/trusty-release-binaries/rpmb_dev:$(PRODUCT_OUT)/scripts/rpmb_dev
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/wakeup.py:$(PRODUCT_OUT)/scripts/wakeup.py
-PRODUCT_COPY_FILES += device/intel/civ/host/vm-manager-binaries/vm-manager.deb:$(PRODUCT_OUT)/scripts/vm-manager.deb
-##############################################################
-# Source: device/intel/mixins/groups/trusty/true/product.mk
-##############################################################
+#PRODUCT_COPY_FILES += device/intel/civ/host/vm-manager-binaries/vm-manager.deb:$(PRODUCT_OUT)/scripts/vm-manager.deb
 
+PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
+##############################################################
+# Source: device/intel/mixins/groups/tee/false/product.mk
+##############################################################
 PRODUCT_PACKAGES += \
-	libtrusty \
-	storageproxyd \
-	libinteltrustystorage \
-	libinteltrustystorageinterface \
-	android.hardware.gatekeeper-service.trusty \
-	android.hardware.security.keymint-service.trusty \
-	keybox_provisioning \
-	RemoteProvisioner
+    com.android.hardware.gatekeeper.nonsecure \
+    android.hardware.security.keymint-service
 
-PRODUCT_PACKAGES_DEBUG += \
-	intel-secure-storage-unit-test \
-	gatekeeper-unit-tests \
-	libscrypt_static \
-	scrypt_test \
-	RemoteProvisionerUnitTests \
-	libkeymint_remote_prov_support_test
-
-PRODUCT_PROPERTY_OVERRIDES += \
-	ro.hardware.gatekeeper=trusty \
-	ro.hardware.keystore=trusty
-
-PRODUCT_COPY_FILES += \
-	frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:vendor/etc/permissions/android.hardware.keystore.app_attest_key.xml
-
+#PRODUCT_PACKAGES += \
+#    android.hardware.keymaster@3.0-service \
+#    android.hardware.keymaster@3.0-impl
 ##############################################################
 # Source: device/intel/mixins/groups/vendor-partition/true/product.mk
 ##############################################################
@@ -355,12 +391,11 @@ BOOTCONFIG_ENABLE := true
 PRODUCT_COPY_FILES += \
 		$(LOCAL_PATH)/fstab:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.$(TARGET_PRODUCT)
 ##############################################################
-# Source: device/intel/mixins/groups/display-density/medium/product.mk
+# Source: device/intel/mixins/groups/display-density/xhigh/product.mk
 ##############################################################
 PRODUCT_AAPT_CONFIG := normal
-PRODUCT_AAPT_PREF_CONFIG := mdpi
-
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.sf.lcd_density=160
+PRODUCT_AAPT_PREF_CONFIG := xhdpi
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.sf.lcd_density=320
 ##############################################################
 # Source: device/intel/mixins/groups/dalvik-heap/tablet-10in-xhdpi-2048/product.mk
 ##############################################################
@@ -372,7 +407,9 @@ include frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk
 
 # MediaSDK library
 PRODUCT_PACKAGES += \
-    libmfxhw32
+    libmfxhw32 \
+    sample_encode \
+    sample_decode
 
 ifeq ($(BOARD_USE_64BIT_USERSPACE),true)
 PRODUCT_PACKAGES += \
@@ -384,15 +421,18 @@ BOARD_HAVE_MEDIASDK_OPEN_SOURCE := true
 
 
 # Open source media_driver
-PRODUCT_PACKAGES += i965_drv_video
+PRODUCT_PACKAGES += iHD_drv_video
 PRODUCT_PACKAGES += libigfxcmrt
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/extra_files/media/igfx_user_feature_next.txt:vendor/etc/igfx_user_feature_next.txt
 
 # Open source hdcp
 PRODUCT_PACKAGES += libhdcpsdk
 PRODUCT_PACKAGES += lihdcpcommon
 
-PRODUCT_PACKAGES += \
-    libpciaccess
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += debug.stagefright.c2inputsurface=-1
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.has_HDR_display=false
 ##############################################################
 # Source: device/intel/mixins/groups/graphics/auto/product.mk
 ##############################################################
@@ -400,37 +440,44 @@ PRODUCT_PACKAGES += \
     libGLES_android \
     libigdrcl \
     libOpenCL \
-    libcommon_clang \
+    libopencl-clang \
     libigc \
-    libigdfcl
+    libigdfcl \
+    clinfo \
+    libclvk \
+    clspv \
 
-#Gallium drivers since mesa 22.0.3
+ifeq ($(USE_PREBUILT_MESA), true)
+MESA_PREBUILTS := \
+    lib64/libgallium_dri.so \
+    lib64/libglapi.so \
+    lib64/egl/libEGL_mesa.so \
+    lib64/egl/libGLESv1_CM_mesa.so \
+    lib64/egl/libGLESv2_mesa.so \
+    lib64/hw/vulkan.intel.so
+
+PRODUCT_COPY_FILES += $(foreach blob, $(MESA_PREBUILTS), \
+    hardware/intel/external/mesa3d-intel/prebuilts/$(blob):$(TARGET_COPY_OUT_VENDOR)/$(blob))
+else
 PRODUCT_PACKAGES += \
     libEGL_mesa \
     libGLESv1_CM_mesa \
     libGLESv2_mesa \
     libgallium_dri \
-    libglapi
-#Vulkan driver since mesa 22.0.3
-PRODUCT_PACKAGES += \
+    libglapi \
     vulkan.intel
-
-#Keep legacy mesa driver for compatibility
-PRODUCT_PACKAGES += \
-    libGLES_mesa
+endif
 
 PRODUCT_PACKAGES += \
     libdrm \
     libdrm_intel \
     libsync
-#   libmd
-#Epic mdapi was deprecated for TGL and ADL platform
-#So disable libmd and leave mdapi compiling issue with mesa 22.0.3
 
 PRODUCT_PACKAGES += \
     gralloc.default
 
 PRODUCT_PACKAGES += ufo_prebuilts
+
 
 #Surface Flinger related Properties
 
@@ -439,6 +486,7 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.max_frame_buffer_acquir
 # System's VSYNC phase offsets in nanoseconds
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.vsync_event_phase_offset_ns=7500000
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.vsync_sf_event_phase_offset_ns=3000000
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.enable_frame_rate_override=false
 
 # i915 firmwares
 $(foreach fw,$(I915_FW),$(eval PRODUCT_PACKAGES += $(notdir $(fw))))
@@ -447,9 +495,17 @@ $(foreach fw,$(I915_FW),$(eval PRODUCT_PACKAGES += $(notdir $(fw))))
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/extra_files/graphics/drirc:vendor/etc/drirc
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/extra_files/graphics/intel.icd:vendor/Khronos/OpenCL/vendors/intel.icd
+
+PRODUCT_COPY_FILES += \
+    vendor/intel/hardware/interfaces/graphic/dgpu-renderwlocal.cfg:vendor/etc/dgpu-renderwlocal.cfg
+
 # DRM HWComposer
 PRODUCT_PACKAGES += \
-    hwcomposer.drm_minigbm
+    hwcomposer.drm_minigbm \
+    libhwcservice \
+    libhwcservicelib
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.hwcomposer=drm_minigbm
@@ -474,7 +530,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
    ro.opengles.version=196610
 
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.opengles.deqp.level-2022-03-01.xml:vendor/etc/permissions/android.software.opengles.deqp.level.xml
+    frameworks/native/data/etc/android.software.opengles.deqp.level-2024-03-01.xml:vendor/etc/permissions/android.software.opengles.deqp.level.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.level-1.xml:vendor/etc/permissions/android.hardware.vulkan.level.xml
@@ -487,7 +543,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:vendor/etc/permissions/android.hardware.vulkan.version.xml
 
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.vulkan.deqp.level-2022-03-01.xml:vendor/etc/permissions/android.software.vulkan.deqp.level.xml
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2024-03-01.xml:vendor/etc/permissions/android.software.vulkan.deqp.level.xml
 
 PRODUCT_PACKAGES += \
     vulkan.$(TARGET_BOARD_PLATFORM) \
@@ -515,25 +571,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.autofocus.xml:vendor/etc/permissions/android.hardware.camera.autofocus.xml \
     frameworks/native/data/etc/android.hardware.camera.external.xml:vendor/etc/permissions/android.hardware.camera.external.xml \
     $(LOCAL_PATH)/extra_files/camera-ext/external_camera_config.xml:vendor/etc/external_camera_config.xml
-
+    $(LOCAL_PATH)/extra_files/camera-ext/media_profiles_V1_0.xml:vendor/etc/media_profiles_V1_0.xml
 
 # External camera service
-PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-external-service \
-                    android.hardware.camera.provider@2.4-service_64 \
-                    android.hardware.camera.provider@2.4-impl
-#VHAL camera
-PRODUCT_PACKAGES += camera.$(TARGET_BOARD_PLATFORM) \
-                    camera.$(TARGET_BOARD_PLATFORM).jpeg
+PRODUCT_PACKAGES += android.hardware.camera.provider-V1-external-service
 
-PRODUCT_PROPERTY_OVERRIDES += ro.vendor.remote.sf.fake_camera ="both" \
-                              ro.vendor.camera.in_frame_format.h264=false \
-                              ro.vendor.camera.in_frame_format.i420=true \
-                              ro.vendor.camera.decode.vaapi=false \
-                              ro.vendor.remote.sf.back_camera_hal= \
-                              ro.vendor.remote.sf.front_camera_hal= \
-                              ro.vendor.camera.transference="VSOCK" \
-                              vendor.camera.external="VHAL"
-#removing not required apps
 # Only include test apps in eng or userdebug builds.
 #PRODUCT_PACKAGES_DEBUG += TestingCamera
 
@@ -543,42 +585,41 @@ PRODUCT_PACKAGES += MultiCameraApp
 ##############################################################
 PRODUCT_COPY_FILES += $(INTEL_PATH_COMMON)/rfkill/rfkill-init.sh:vendor/bin/rfkill-init.sh
 ##############################################################
-# Source: device/intel/mixins/groups/codecs/configurable/product.mk
+# Source: device/intel/mixins/groups/codec2/true/product.mk
 ##############################################################
 # Audio/video codec support.
 PRODUCT_COPY_FILES += \
-    frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:vendor/etc/media_codecs_google_audio.xml \
-    $(LOCAL_PATH)/extra_files/codecs/media_profiles_caas.xml:vendor/etc/media_profiles_V1_0.xml
+    frameworks/av/media/libstagefright/data/media_codecs_google_c2_audio.xml:vendor/etc/media_codecs_google_c2_audio.xml \
+    $(LOCAL_PATH)/extra_files/codec2/media_profiles_caas.xml:vendor/etc/media_profiles_V1_0.xml
 
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/extra_files/codecs/media_codecs_gen12.xml:vendor/etc/media_codecs.xml
-
-
-
-##############################################################
-# Source: device/intel/mixins/groups/codec2/true/product.mk
-##############################################################
 # MSDK codec2.0 support.
-
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/extra_files/codec2/media_codecs_performance_c2_adl.xml:vendor/etc/media_codecs_performance_c2.xml \
+    $(LOCAL_PATH)/extra_files/codec2/media_codecs_performance_c2_adl.xml:vendor/etc/media_codecs_performance.xml \
     $(LOCAL_PATH)/extra_files/codec2/media_codecs_performance_c2_tgl.xml:vendor/etc/media_codecs_performance_tgl.xml \
     $(LOCAL_PATH)/extra_files/codec2/media_codecs_performance_c2_adl.xml:vendor/etc/media_codecs_performance_adl.xml \
     $(LOCAL_PATH)/extra_files/codec2/mfx_c2_store.conf:vendor/etc/mfx_c2_store.conf \
-    $(LOCAL_PATH)/extra_files/codec2/media_codecs_c2.xml:vendor/etc/media_codecs_c2.xml \
-    $(LOCAL_PATH)/extra_files/codec2/media_codecs_intel_c2_video.xml:vendor/etc/media_codecs_intel_c2_video.xml
+    $(LOCAL_PATH)/extra_files/codec2/mfx_c2_store_gen13.conf:vendor/etc/mfx_c2_store_gen13.conf \
+    $(LOCAL_PATH)/extra_files/codec2/media_codecs.xml:vendor/etc/media_codecs.xml \
+    $(LOCAL_PATH)/extra_files/codec2/media_codecs_gen13.xml:vendor/etc/media_codecs_gen13.xml \
+    $(LOCAL_PATH)/extra_files/codec2/media_codecs_intel_c2_video.xml:vendor/etc/media_codecs_intel_c2_video.xml \
+    $(LOCAL_PATH)/extra_files/codec2/media_codecs_intel_c2_video_gen13.xml:vendor/etc/media_codecs_intel_c2_video_gen13.xml
 
 PRODUCT_PACKAGES += \
     libmfx_c2_components_hw \
-    hardware.intel.media.c2@1.0-service
+    android.hardware.media.c2-service.intel
 
 BOARD_HAVE_MEDIASDK_CODEC2 := true
 
 PRODUCT_PACKAGES += \
     libvpl \
-    libmfx-gen
+    libmfx-gen \
+    hello-encode \
+    vpl_sample_decode \
+    vpl_sample_encode \
+    vpl_sample_multi_transcode \
+    vpl_sample_vpp
 USE_ONEVPL := true
+
 
 ##############################################################
 # Source: device/intel/mixins/groups/usb/host/product.mk
@@ -586,19 +627,27 @@ USE_ONEVPL := true
 PRODUCT_COPY_FILES += frameworks/native/data/etc/android.hardware.usb.host.xml:vendor/etc/permissions/android.hardware.usb.host.xml
 
 ##############################################################
+# Source: device/intel/mixins/groups/usb-gadget/configfs/product.mk
+##############################################################
+ifeq ($(TARGET_BUILD_VARIANT),user)
+# Enable Secure Debugging
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.adb.secure=1
+
+ifeq ($(BUILD_FOR_CTS_AUTOMATION),true)
+PRODUCT_COPY_FILES += $(INTEL_PATH_COMMON)/usb-gadget/adb_keys:root/adb_keys
+endif #BUILD_FOR_CTS_AUTOMATION == true
+endif #TARGET_BUILD_VARIANT == user
+
+# Add Intel adb keys for userdebug/eng builds
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_COPY_FILES += $(INTEL_PATH_COMMON)/usb-gadget/adb_keys:root/adb_keys
+endif
+##############################################################
 # Source: device/intel/mixins/groups/midi/true/product.mk
 ##############################################################
 # MIDI support
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:vendor/etc/permissions/android.software.midi.xml
-##############################################################
-# Source: device/intel/mixins/groups/touch/cvt0f21/product.mk
-##############################################################
-PRODUCT_COPY_FILES += \
-        frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:vendor/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml\
-        $(INTEL_PATH_COMMON)/touch/Vendor_1ff7_Product_0f21.idc:system/usr/idc/Vendor_1ff7_Product_0f21.idc\
-        $(INTEL_PATH_COMMON)/touch/Vendor_2386_Product_3115.idc:system/usr/idc/Vendor_2386_Product_3115.idc\
-        $(INTEL_PATH_COMMON)/touch/Vendor_056a_Product_489c.idc:system/usr/idc/Vendor_056a_Product_489c.idc
 ##############################################################
 # Source: device/intel/mixins/groups/debug-tools/true/product.mk
 ##############################################################
@@ -626,7 +675,7 @@ endif
 # Source: device/intel/mixins/groups/default-drm/true/product.mk
 ##############################################################
 #only enable default drm service
-PRODUCT_PACKAGES += android.hardware.drm@1.4-service.clearkey
+PRODUCT_PACKAGES += android.hardware.drm-service.clearkey
 
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/product.mk
@@ -638,7 +687,11 @@ PRODUCT_COPY_FILES += \
 	$(INTEL_PATH_COMMON)/thermal/thermal-daemon/thermal-cpu-cdev-order.xml:/vendor/etc/thermal-daemon/thermal-cpu-cdev-order.xml
 
 # Thermal Hal
-PRODUCT_PACKAGES += android.hardware.thermal@2.0-service.intel
+PRODUCT_PACKAGES += com.android.hardware.thermal.intel
+##############################################################
+# Source: device/intel/mixins/groups/net/common/product.mk
+##############################################################
+# NetworkConfigOverlay removed to use NetworkStack module defaults
 ##############################################################
 # Source: device/intel/mixins/groups/debug-crashlogd/true/product.mk
 ##############################################################
@@ -666,22 +719,16 @@ endif
 BOARD_SEPOLICY_DIRS += \
     $(INTEL_PATH_SEPOLICY)/light
 
-PRODUCT_PACKAGES += lights.$(TARGET_BOARD_PLATFORM) \
-    android.hardware.lights-service.example
-
+PRODUCT_PACKAGES += android.hardware.lights-service.intel
 ##############################################################
 # Source: device/intel/mixins/groups/power/true/product.mk
 ##############################################################
 # Power HAL
 PRODUCT_PACKAGES += power.$(TARGET_BOARD_PLATFORM) \
-                    android.hardware.power-service.example \
+                    com.android.hardware.power.intel \
                     power_hal_helper
 
-##############################################################
-# Source: device/intel/mixins/groups/debug-usb-config/true/product.mk
-##############################################################
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += persist.vendor.debug.dvc.protocol=0
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += persist.vendor.debug.dvc.source_dev=dvcith-0-msc0
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/power/android_pm_tune.sh:vendor/bin/android_pm_tune.sh
 ##############################################################
 # Source: device/intel/mixins/groups/intel_prop/true/product.mk
 ##############################################################
@@ -712,23 +759,14 @@ PRODUCT_PACKAGES += libaudioprocessing_avx2 \
 ##############################################################
 # Source: device/intel/mixins/groups/health/hal/product.mk
 ##############################################################
-PRODUCT_PACKAGES +=   android.hardware.health-service.intel
 
+PRODUCT_PACKAGES += android.hardware.health-service.intel
 ##############################################################
 # Source: device/intel/mixins/groups/abota-fw/true/product.mk
 ##############################################################
 ABOTA_BOOTARCH=project-celadon
 
 
-##############################################################
-# Source: device/intel/mixins/groups/usb-otg-switch/true/product.mk
-##############################################################
-
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/usb-otg-switch/usb_otg_switch.sh:vendor/bin/usb_otg_switch.sh
-##############################################################
-# Source: device/intel/mixins/groups/public-libraries/true/product.mk
-##############################################################
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/public-libraries/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 ##############################################################
 # Source: device/intel/mixins/groups/hdcpd/true/product.mk
 ##############################################################
@@ -763,6 +801,26 @@ PRODUCT_PACKAGES += \
 	fs_config_dirs
 
 ##############################################################
+# Source: device/intel/mixins/groups/init-boot/default/product.mk
+##############################################################
+INITBOOT_ENABLE := false
+
+# disable debug boot image for GSI testing
+# For Generic Kernel Image (GKI) using devices that have a vendor_boot partition,
+# boot-debug.img mustn't be flashed, as the boot partition must be flashed with
+# a certified GKI image. Instead vendor_boot-debug.img should be flashed
+# onto the vendor_boot partition in order to facilitate debug ramdisk.
+#
+# Security: Only build boot-debug.img for eng/userdebug builds.
+# Production user builds must NOT contain debug boot images as they weaken
+# SELinux enforcement, enable ADB root, and may bypass dm-verity.
+# Reference: Android 16 CDD Section 9.10 (Device Integrity)
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_BUILD_DEBUG_BOOT_IMAGE := true
+else
+PRODUCT_BUILD_DEBUG_BOOT_IMAGE := false
+endif
+##############################################################
 # Source: device/intel/mixins/groups/dbc/true/product.mk
 ##############################################################
 # set default DBC configuration
@@ -788,7 +846,7 @@ endif
 
 # Sensors HAL modules
 PRODUCT_PACKAGES += \
-	android.hardware.sensors@2.0-service.intel
+	android.hardware.sensors@aidl-service.intel
 
 ##############################################################
 # Source: device/intel/mixins/groups/mainline-mod/true/product.mk
@@ -836,4 +894,23 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += vendor.sys.dump.peer_depth=3
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += vendor.sys.dump.stacks_timeout=1500
 
 endif
+##############################################################
+# Source: device/intel/mixins/groups/ipp/default/product.mk
+##############################################################
+PRODUCT_PACKAGES += libippcustom \
+                    libippcustom_vendor
+##############################################################
+# Source: device/intel/mixins/groups/widevine/default/product.mk
+##############################################################
+PRODUCT_PROPERTY_OVERRIDES += drm.service.enabled=true
+PRODUCT_PACKAGES += \
+  android.hardware.drm@1.4-service.widevine \
+  libdrmclearkeyplugin 
+  #libwvdrmengine \
+  #libwvhidl \
+  #android.hardware.drm@1.4-service.widevine
+
+PRODUCT_PACKAGES_ENG += ExoPlayerDemo
+BOARD_WIDEVINE_OEMCRYPTO_LEVEL := 3
+
 # ------------------ END MIX-IN DEFINITIONS ------------------

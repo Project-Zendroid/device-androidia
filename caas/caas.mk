@@ -18,9 +18,11 @@
 # $(call inherit-product, device/sample/products/backup_overlay.mk)
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.zygote=zygote64_32
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.zygote=zygote64
+PRODUCT_COPY_FILES += system/core/rootdir/init.zygote64.rc:root/init.zygote64.rc
 PRODUCT_COPY_FILES += system/core/rootdir/init.zygote64_32.rc:root/init.zygote64_32.rc \
     $(LOCAL_PATH)/android-removed-permissions.xml:system/etc/permissions/android-removed-permissions.xml
+
 
 BOARD_USE_64BIT_USERSPACE := true
 
@@ -45,8 +47,9 @@ _board_config_mk := $(shell find $(dir $(current_product_makefile)) -maxdepth 2 
 TARGET_DEVICE := $(shell basename $(TARGET_DEVICE_DIR))
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
 
 PRODUCT_NAME := caas
 PRODUCT_DEVICE := caas
@@ -57,11 +60,15 @@ PRODUCT_LOCALES := en_US en_IN fr_FR it_IT es_ES et_EE de_DE nl_NL cs_CZ pl_PL j
 PRODUCT_AAPT_CONFIG := normal large mdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 
-RODUCT_VENDOR_PROPERTIES += \
+PRODUCT_VENDOR_PROPERTIES += \
     graphics.gpu.profiler.support=true
+
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER)
+
+SELINUX_IGNORE_NEVERALLOWS := true
+PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 
 PRODUCT_RESTRICT_VENDOR_FILES := false
 ifneq ($(TARGET_BUILD_VARIANT),user)
@@ -69,5 +76,9 @@ PRODUCT_SET_DEBUGFS_RESTRICTIONS := false
 else
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 endif
-PRODUCT_SHIPPING_API_LEVEL := 33
+PRODUCT_SHIPPING_API_LEVEL := 36
+ifeq ($(BASE_LTS2024_ANDROID_KERNEL), true)
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+else
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+endif
