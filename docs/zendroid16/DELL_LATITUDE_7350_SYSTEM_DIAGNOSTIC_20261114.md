@@ -258,3 +258,21 @@ Dell 的 `charge_now` 可以作为电量计数的明确来源；当前 BatteryMo
 还有一个容易改错的位置：Android 16 树虽然也保留 `thermal/2.0/Thermal.cpp`，但 pvhk4 选择的 `com.android.hardware.thermal.intel` APEX 实际编译的是 [aidl/default/Thermal.cpp](/media/cyanogen/Sources/zendroid16/vendor/intel/hardware/interfaces/thermal/aidl/default/Android.bp:26)。只把旧改动搬进 `thermal/2.0` 不会修到当前正在运行的服务。Health 同样应落在 `health/aidl`，不能只改旧 `health/2.1`。
 
 推荐迁移顺序是：先提取旧电池“本机数据不覆盖”和精确标签方案，做 pvhk4 专属适配；再迁移 Thermal HAL 的可靠读取/分级机制；最后引入经过筛选的守护程序源码，为 Dell 单独制定并验证策略。无需从零重做，但也不能把旧设备上成功当作新设备已经验收。
+
+## 2026-11-17：重启参数最小修复
+
+按用户要求，仅从 `device/intel/mixins/groups/device-specific/pvhk4/BoardConfig.mk` 和对应的 pvhk4 生成配置中删除 `reboot=a,e,p,t,f` 一行，恢复内核默认的重启方式选择及非 force 路径。其他命令行参数保留，没有新增另一组强制重启参数，也没有修改内核重启实现。
+
+使用实际 mixin Parser/render 核对，确认源模板与 pvhk4 生成片段一致。执行 `TARGET_PRODUCT=pvhk4 TARGET_BUILD_VARIANT=userdebug TARGET_RELEASE=bp2a BASE_LINUX_INTEL_LTS2024_KERNEL=true build/soong/soong_ui.bash --make-mode -j8 vendorbootimage` 构建成功。
+
+本设备使用 v4 vendor boot header，`BOARD_KERNEL_CMDLINE` 实际位于 `vendor_boot.img` 的 vendor command line；因此只更新 `boot.img` 不会应用这次参数修复。解包新旧 vendor_boot.img 后逐项比较，唯一删除的命令行项就是 `reboot=a,e,p,t,f`，没有新增参数，其他参数保持一致。证据保存在源码树根目录的 `out/reboot-default-fix-20261117/`，其中 `verification.json` 记录了最终镜像 SHA-256。
+
+本次没有刷写、主动重启或关机；ADB 离线，尚未实测硬件行为。此前确认的是不合理的强制配置，并未捕获最终卡死阶段；这次修改是否彻底解决重启失败，仍需刷入包含新 vendor_boot 的镜像后，分别验证正常重启与正常关机。
+
+### 同日补充：统一当前全部 lunch target 的默认配置
+
+进一步检查 `device/intel/mixins/valid_targets.spec`，当前 Celadon target 为 `caas`、`hp_89c3`、`pvhk4`。这串 reboot 参数不来自单一公共文件，而是三份 device-specific/BoardConfig.mk 复制了相同内容。按用户要求统一默认行为，已将 caas、hp_89c3 源模板和生成配置中的同一行也删除，本次新增修改为 4 个文件各删 1 行；pvhk4 沿用上一步修复。
+
+三者现在都不显式指定 reboot=，由内核默认逻辑及机型适配决定重启方式；无需为每个设备增加重启参数。没有增加公共过滤逻辑去禁止未来确有必要的机型适配。
+
+验证了三套实际 mixin Parser/render 输出均与设备生成片段一致，并分别用 Android 构建系统 `--dumpvar-mode BOARD_KERNEL_CMDLINE` 求值，确认 caas、hp_89c3、pvhk4 的最终参数均不含 reboot=，其他原有参数仍在。记录在 `out/reboot-default-all-targets-20261117/`。本次未为 caas、hp_89c3 重建镜像或进行硬件重启测试；需要在其后续构建中生成新的 vendor_boot 才能生效。
