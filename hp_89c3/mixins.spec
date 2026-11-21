@@ -86,7 +86,7 @@ atrace: false
 firmware: true(all_firmwares=false)
 aaf: true
 suspend: never
-sensors: mediation(disable_static_sensor_list=true)
+sensors: native
 bugreport: true
 mainline-mod: true
 houdini: true

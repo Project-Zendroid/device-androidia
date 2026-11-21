@@ -38,7 +38,7 @@ usb: host
 usb-gadget: configfs(usb_config=adb,mtp_adb_pid=0x0a5f,ptp_adb_pid=0x0a61,rndis_pid=0x0a62,rndis_adb_pid=0x0a63,bcdDevice=0x0,bcdUSB=0x200,controller=dwc3.1.auto,f_acm=false,f_dvc_trace=true,dvctrace_source_dev=dvcith-0-msc0)
 
 midi: true
-touch: false
+touch: autodetect
 navigationbar: true
 device-type: tablet
 debug-tools: true
@@ -85,8 +85,8 @@ dbc: true
 atrace: false
 firmware: true(all_firmwares=false)
 aaf: true
-suspend: never
-sensors: mediation(disable_static_sensor_list=true)
+suspend: auto
+sensors: native
 bugreport: true
 mainline-mod: true
 houdini: true

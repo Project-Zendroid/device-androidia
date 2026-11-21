@@ -548,33 +548,7 @@ on property:sys.usb.config=midi,adb
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/init.rc
 ##############################################################
-service thermal-daemon /system/vendor/bin/thermal-daemon --config-file /system/vendor/etc/thermal-daemon/thermal-conf.xml
-    class main
-    user system
-    group system
-    disabled
-
-on boot
-    chown system system /sys/devices/system/cpu/intel_pstate/max_perf_pct
-    chown system system /sys/devices/system/cpu/intel_pstate/min_perf_pct
-    chown system system /sys/devices/system/cpu/intel_pstate/no_turbo
-    chown system system /sys/class/powercap/intel-rapl:0/enabled
-    chown system system /sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw
-    chown system system /sys/class/dmi/id/product_uuid
-    chown system system /sys/class/dmi/id/product_name
-    chown system system /system/vendor/etc/
-    chown system system /system/vendor/etc/thermal-daemon/thermal-conf.xml
-    restorecon_recursive /sys/class/powercap
-
-on post-fs-data
-    setprop persist.vendor.thermal.mode thermal-daemon
-    mkdir /data/vendor/thermal-daemon 0660 system system
-
-on property:sys.boot_completed=1 && property:vendor.thermal.enable=1
-    start thermal-daemon
-
-on property:persist.vendor.thermal.daemon.supported=0
-    stop thermal-daemon
+# Native HAL starts from its APEX init service; ueventd labels kernel nodes.
 ##############################################################
 # Source: device/intel/mixins/groups/net/common/init.rc
 ##############################################################
@@ -772,6 +746,19 @@ on fs
 ##############################################################
 on boot
     write /sys/power/wake_lock nosleeptillbrooklyn
+##############################################################
+# Source: device/intel/mixins/groups/sensors/native/init.rc
+##############################################################
+service vendor.sensors-load /vendor/bin/load_sensor_modules.sh
+    user system
+    group system
+    capabilities SYS_MODULE
+    disabled
+    oneshot
+
+on post-fs-data
+    exec_start vendor.sensors-load
+    start vendor.sensors-default
 ##############################################################
 # Source: device/intel/mixins/groups/bugreport/true/init.rc
 ##############################################################

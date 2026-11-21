@@ -373,6 +373,11 @@ PRODUCT_COPY_FILES += \
 #PRODUCT_COPY_FILES += device/intel/civ/host/vm-manager-binaries/vm-manager.deb:$(PRODUCT_OUT)/scripts/vm-manager.deb
 
 PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
+
+# Confirmed local IIO devices on Latitude 7350; accel/compass come from tablet_core_hardware.xml.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml
 ##############################################################
 # Source: device/intel/mixins/groups/tee/false/product.mk
 ##############################################################
@@ -656,6 +661,37 @@ endif
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:vendor/etc/permissions/android.software.midi.xml
 ##############################################################
+# Source: device/intel/mixins/groups/touch/autodetect/product.mk
+##############################################################
+PRODUCT_COPY_FILES += \
+        frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:vendor/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
+
+#
+# IDC files for input devices
+#
+IDC_FILES := $(wildcard $(INTEL_PATH_COMMON)/touch/*.idc)
+PRODUCT_COPY_FILES += \
+    $(foreach f, $(IDC_FILES), $(f):system/usr/idc/$(notdir $(f)))
+
+#
+# Touch firmware files
+#
+
+# zeitec touch fw
+PRODUCT_PACKAGES += zet6221.fw zet6223.fw zet6231.fw zet6251.fw zet6270.fw
+
+# silead touch fw
+PRODUCT_PACKAGES += silead.fw
+PRODUCT_PACKAGES += i8170_gsl1680.fw
+PRODUCT_PACKAGES += i8811_gsl3680.fw
+PRODUCT_PACKAGES += i8880_gsl3670.fw
+PRODUCT_PACKAGES += i8889_gsl3670.fw
+PRODUCT_PACKAGES += t15_gsl3692.fw
+
+# goodix touch fw
+PRODUCT_PACKAGES += gt9157.fw
+PRODUCT_PACKAGES += gt9271.fw
+##############################################################
 # Source: device/intel/mixins/groups/debug-tools/true/product.mk
 ##############################################################
 PRODUCT_PACKAGES_DEBUG += \
@@ -687,13 +723,7 @@ PRODUCT_PACKAGES += android.hardware.drm-service.clearkey
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/product.mk
 ##############################################################
-# thermal-daemon
-PRODUCT_PACKAGES += thermal-daemon
-PRODUCT_COPY_FILES += \
-	$(INTEL_PATH_COMMON)/thermal/thermal-daemon/thermal-conf.xml:/vendor/etc/thermal-daemon/thermal-conf.xml \
-	$(INTEL_PATH_COMMON)/thermal/thermal-daemon/thermal-cpu-cdev-order.xml:/vendor/etc/thermal-daemon/thermal-cpu-cdev-order.xml
-
-# Thermal Hal
+# Native temperature reporting and trip-based power control run in the HAL.
 PRODUCT_PACKAGES += com.android.hardware.thermal.intel
 ##############################################################
 # Source: device/intel/mixins/groups/net/common/product.mk
@@ -845,16 +875,11 @@ $(call inherit-product,device/intel/common/firmware.mk)
 PRODUCT_PACKAGES += \
     auto_detection.sh
 ##############################################################
-# Source: device/intel/mixins/groups/sensors/mediation/product.mk
+# Source: device/intel/mixins/groups/sensors/native/product.mk
 ##############################################################
-ifeq ($(TARGET_BOARD_PLATFORM),)
-    $(error Please define TARGET_BOARD_PLATFORM in product-level Makefile)
-endif
-
-# Sensors HAL modules
-PRODUCT_PACKAGES += \
-	android.hardware.sensors@aidl-service.intel
-
+# Discover only sensors backed by local kernel IIO devices.
+PRODUCT_PACKAGES += android.hardware.sensors@aidl-service.intel
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/sensors/load_sensor_modules.sh:$(TARGET_COPY_OUT_VENDOR)/bin/load_sensor_modules.sh
 ##############################################################
 # Source: device/intel/mixins/groups/mainline-mod/true/product.mk
 ##############################################################

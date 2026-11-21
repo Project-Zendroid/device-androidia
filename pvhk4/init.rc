@@ -166,19 +166,6 @@ on boot
 # Update dm-verity state and set partition.*.verified properties.
     verity_update_state
 
-on post-fs
-    #Accelerometer: X & Z inverted
-    setprop ro.vendor.iio.accel.x.opt_scale    -1
-    setprop ro.vendor.iio.accel.z.opt_scale    -1
-
-    #Gyro: X & Z inverted
-    setprop ro.vendor.iio.anglvel.x.opt_scale  -1
-    setprop ro.vendor.iio.anglvel.z.opt_scale  -1
-
-    #Magnetometer: X & Z inverted
-    setprop ro.vendor.iio.magn.x.opt_scale    -1
-    setprop ro.vendor.iio.magn.z.opt_scale    -1
-
 on boot
     write /sys/class/gpio/export 444
     write /sys/class/gpio/gpio444/direction out
@@ -203,6 +190,13 @@ on post-fs
 on post-fs-data
     exec - system system -- /vendor/bin/set_soc_prop.sh
     setprop ro.soc.model ${vendor.cpu.model_name}
+
+# Latitude 7350: align acceleration signs with the panel. X fixes the two
+# portrait orientations; Y/Z retain the verified landscape and face-up signs.
+on post-fs
+    setprop ro.vendor.iio.mount.accel -1,0,0,0,-1,0,0,0,-1
+    setprop ro.vendor.iio.mount.gyro  1,0,0,0,-1,0,0,0,-1
+    setprop ro.vendor.iio.mount.mag   1,0,0,0,-1,0,0,0,-1
 ##############################################################
 # Source: device/intel/mixins/groups/config-partition/true/init.rc
 ##############################################################
@@ -485,33 +479,7 @@ on property:sys.usb.config=midi,adb
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/init.rc
 ##############################################################
-service thermal-daemon /system/vendor/bin/thermal-daemon --config-file /system/vendor/etc/thermal-daemon/thermal-conf.xml
-    class main
-    user system
-    group system
-    disabled
-
-on boot
-    chown system system /sys/devices/system/cpu/intel_pstate/max_perf_pct
-    chown system system /sys/devices/system/cpu/intel_pstate/min_perf_pct
-    chown system system /sys/devices/system/cpu/intel_pstate/no_turbo
-    chown system system /sys/class/powercap/intel-rapl:0/enabled
-    chown system system /sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw
-    chown system system /sys/class/dmi/id/product_uuid
-    chown system system /sys/class/dmi/id/product_name
-    chown system system /system/vendor/etc/
-    chown system system /system/vendor/etc/thermal-daemon/thermal-conf.xml
-    restorecon_recursive /sys/class/powercap
-
-on post-fs-data
-    setprop persist.vendor.thermal.mode thermal-daemon
-    mkdir /data/vendor/thermal-daemon 0660 system system
-
-on property:sys.boot_completed=1 && property:vendor.thermal.enable=1
-    start thermal-daemon
-
-on property:persist.vendor.thermal.daemon.supported=0
-    stop thermal-daemon
+# Native HAL starts from its APEX init service; ueventd labels kernel nodes.
 ##############################################################
 # Source: device/intel/mixins/groups/net/common/init.rc
 ##############################################################
@@ -705,10 +673,23 @@ on fs
     setprop ro.power.fixed_performance_scale_factor ${vendor.power.fixed_performance_scale_factor}
     setprop ro.media.xml_variant.codecs ${ro.vendor.media.target_variant_platform}
 ##############################################################
-# Source: device/intel/mixins/groups/suspend/never/init.rc
+# Source: device/intel/mixins/groups/suspend/auto/init.rc
 ##############################################################
-on boot
+on property:vendor.suspend=false
     write /sys/power/wake_lock nosleeptillbrooklyn
+##############################################################
+# Source: device/intel/mixins/groups/sensors/native/init.rc
+##############################################################
+service vendor.sensors-load /vendor/bin/load_sensor_modules.sh
+    user system
+    group system
+    capabilities SYS_MODULE
+    disabled
+    oneshot
+
+on post-fs-data
+    exec_start vendor.sensors-load
+    start vendor.sensors-default
 ##############################################################
 # Source: device/intel/mixins/groups/bugreport/true/init.rc
 ##############################################################

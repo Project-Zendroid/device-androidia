@@ -280,7 +280,18 @@ LOCAL_KERNEL_PATH := $(PRODUCT_OUT)/obj/kernel
 KERNEL_INSTALL_MOD_PATH := .
 LOCAL_KERNEL := $(LOCAL_KERNEL_PATH)/arch/x86/boot/bzImage
 LOCAL_KERNEL_MODULE_TREE_PATH := $(LOCAL_KERNEL_PATH)/lib/modules
-KERNELRELEASE := $(shell cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release)
+KERNEL_MODULE_COPY_SCRIPT := $(INTEL_PATH_COMMON)/kernel/copy_modules.py
+KERNEL_MODULE_FILE_LIST := $(LOCAL_KERNEL_PATH)/modules.file_list
+
+# Register generated module paths with Android 16 partition filtering, after staging.
+ifneq ($(TARGET_PREBUILT_KERNEL), true)
+ifeq ($(KERNEL_MODULES_ROOT),vendor_dlkm/lib/modules)
+BOARD_VENDOR_DLKM_EXTRA_FILE_LISTS += $(KERNEL_MODULE_FILE_LIST)
+KERNEL_MODULE_COPY_ARGS := --file-list $(KERNEL_MODULE_FILE_LIST) --partition-root $(PRODUCT_OUT)/vendor_dlkm
+$(LOCAL_KERNEL_PATH)/copy_modules: .KATI_IMPLICIT_OUTPUTS := $(KERNEL_MODULE_FILE_LIST)
+$(PRODUCT_OUT)/vendor_dlkm.img: $(LOCAL_KERNEL_PATH)/copy_modules
+endif
+endif
 
 KERNEL_CCACHE := $(realpath $(CC_WRAPPER))
 
@@ -438,29 +449,22 @@ $(PRODUCT_OUT)/kernel: $(LOCAL_KERNEL) $(LOCAL_KERNEL_PATH)/copy_modules
 # kernel modules must be copied before vendorimage is generated
 $(PRODUCT_OUT)/vendor.img: $(LOCAL_KERNEL_PATH)/copy_modules
 
-# Copy modules in directory pointed by $(KERNEL_MODULES_ROOT)
-# Android libmodprobe opens both indexes and .ko files with O_NOFOLLOW.
-# Keep both layouts as regular files so the flat insmod and versioned modprobe paths work.
-# Keep a versioned directory hierarchy for modprobe and flat copies for insmod.
-$(LOCAL_KERNEL_PATH)/copy_modules: $(LOCAL_KERNEL) $(TARGET_DEVICE_DIR)/AndroidBoard.mk
-	@echo Copy modules from $(LOCAL_KERNEL_PATH)/lib/modules/$(KERNELRELEASE) into $(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)
+# Read kernel.release in the staging command, never while Kati parses the build.
+# The helper validates vermagic and creates both flat and versioned regular files.
+$(LOCAL_KERNEL_PATH)/copy_modules: $(LOCAL_KERNEL) $(TARGET_DEVICE_DIR)/AndroidBoard.mk $(KERNEL_MODULE_COPY_SCRIPT)
 ifneq ($(TARGET_PREBUILT_KERNEL), true)
-	$(hide) rm -rf $(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)
+	$(hide) python3 $(KERNEL_MODULE_COPY_SCRIPT) --kernel-out $(LOCAL_KERNEL_PATH) \
+		--destination $(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT) \
+		--readelf $(TARGET_KERNEL_CLANG_PATH)/llvm-readelf $(KERNEL_MODULE_COPY_ARGS)
 	$(hide) rm -rf $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)
-	$(hide) mkdir -p $(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)
-	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$(KERNELRELEASE) && for f in `find . -name '*.ko' -or -name 'modules.*'`; do \
-		cp $$f $(PWD)/$(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)/$$(basename $$f) || exit 1; \
-		mkdir -p $(PWD)/$(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)/$(KERNELRELEASE)/$$(dirname $$f) ; \
-		cp $$f $(PWD)/$(PRODUCT_OUT)/$(KERNEL_MODULES_ROOT)/$(KERNELRELEASE)/$$f || exit 1; \
-		done
 endif
-	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$(KERNELRELEASE) && for f in `find . -name 'compat.ko'`; do \
+	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$$(cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release) && for f in `find . -name 'compat.ko'`; do \
 		cp $$f $(PWD)/$(PRODUCT_OUT)/vendor/firmware/i915/ || exit 1; \
 		done
-	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$(KERNELRELEASE) && for f in `find . -name 'intel_vsec.ko'`; do \
+	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$$(cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release) && for f in `find . -name 'intel_vsec.ko'`; do \
 		cp $$f $(PWD)/$(PRODUCT_OUT)/vendor/firmware/i915/ || exit 1; \
 		done
-	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$(KERNELRELEASE) && for f in `find . -name 'i915_ag.ko'`; do \
+	$(hide) cd $(LOCAL_KERNEL_PATH)/lib/modules/$$(cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release) && for f in `find . -name 'i915_ag.ko'`; do \
 		cp $$f $(PWD)/$(PRODUCT_OUT)/vendor/firmware/i915/ || exit 1; \
 		done
 	$(hide) rm -rf $(PWD)/$(PRODUCT_OUT)/obj/kernel/drivers/base/firmware_loader
@@ -469,7 +473,7 @@ endif
 #usb-init for recovery
 	$(hide) mkdir -p $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)
 	$(hide) for f in dwc3.ko dwc3-pci.ko xhci-hcd.ko xhci-pci.ko; do \
-		find $(LOCAL_KERNEL_PATH)/lib/modules/ -name $$f -exec cp {} $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)/ \; ;\
+		find $(LOCAL_KERNEL_PATH)/lib/modules/$$(cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release) -name $$f -exec cp {} $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)/ \; ;\
 		done
 ifneq ($(BASE_LTS2024_ANDROID_KERNEL), true)
 ifeq ($(TARGET_PREBUILT_KERNEL), true)
@@ -488,7 +492,7 @@ else
 	echo "Copying mei modules from legacy kernel"
 #mei for recovery
 	$(hide) for f in mei.ko mei-me.ko mei-txe.ko mei-gsc.ko mei_pxp.ko mei_hdcp.ko; do \
-		find $(LOCAL_KERNEL_PATH)/lib/modules/ -name $$f -exec cp {} $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)/ \; ;\
+		find $(LOCAL_KERNEL_PATH)/lib/modules/$$(cat $(LOCAL_KERNEL_PATH)/include/config/kernel.release) -name $$f -exec cp {} $(TARGET_RECOVERY_ROOT_OUT)/$(KERNEL_MODULES_ROOT)/ \; ;\
 		done
 endif
 endif
@@ -770,7 +774,7 @@ AUTO_IN += $(TARGET_DEVICE_DIR)/extra_files/codec2/auto_hal.in
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/AndroidBoard.mk
 ##############################################################
-AUTO_IN += $(TARGET_DEVICE_DIR)/extra_files/thermal/auto_hal.in
+# Native Thermal HAL does not use automatic host/VM detection.
 ##############################################################
 # Source: device/intel/mixins/groups/flashfiles/ini/AndroidBoard.mk
 ##############################################################
@@ -965,4 +969,8 @@ $(LOCAL_BUILT_MODULE): $(LOCAL_SRC)
 	$(hide) mkdir -p "$(dir $@)"
 	echo "#!/vendor/bin/sh" > $@
 	cat $(AUTO_IN) >> $@
+##############################################################
+# Source: device/intel/mixins/groups/suspend/auto/AndroidBoard.mk
+##############################################################
+AUTO_IN += $(TARGET_DEVICE_DIR)/extra_files/suspend/auto_hal.in
 # ------------------ END MIX-IN DEFINITIONS ------------------
