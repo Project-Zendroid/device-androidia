@@ -680,13 +680,7 @@ PRODUCT_PACKAGES += android.hardware.drm-service.clearkey
 ##############################################################
 # Source: device/intel/mixins/groups/thermal/thermal-daemon/product.mk
 ##############################################################
-# thermal-daemon
-PRODUCT_PACKAGES += thermal-daemon
-PRODUCT_COPY_FILES += \
-	$(INTEL_PATH_COMMON)/thermal/thermal-daemon/thermal-conf.xml:/vendor/etc/thermal-daemon/thermal-conf.xml \
-	$(INTEL_PATH_COMMON)/thermal/thermal-daemon/thermal-cpu-cdev-order.xml:/vendor/etc/thermal-daemon/thermal-cpu-cdev-order.xml
-
-# Thermal Hal
+# Native temperature reporting and trip-based power control run in the HAL.
 PRODUCT_PACKAGES += com.android.hardware.thermal.intel
 ##############################################################
 # Source: device/intel/mixins/groups/net/common/product.mk
@@ -838,16 +832,11 @@ $(call inherit-product,device/intel/common/firmware.mk)
 PRODUCT_PACKAGES += \
     auto_detection.sh
 ##############################################################
-# Source: device/intel/mixins/groups/sensors/mediation/product.mk
+# Source: device/intel/mixins/groups/sensors/native/product.mk
 ##############################################################
-ifeq ($(TARGET_BOARD_PLATFORM),)
-    $(error Please define TARGET_BOARD_PLATFORM in product-level Makefile)
-endif
-
-# Sensors HAL modules
-PRODUCT_PACKAGES += \
-	android.hardware.sensors@aidl-service.intel
-
+# Discover only sensors backed by local kernel IIO devices.
+PRODUCT_PACKAGES += android.hardware.sensors@aidl-service.intel
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/extra_files/sensors/load_sensor_modules.sh:$(TARGET_COPY_OUT_VENDOR)/bin/load_sensor_modules.sh
 ##############################################################
 # Source: device/intel/mixins/groups/mainline-mod/true/product.mk
 ##############################################################

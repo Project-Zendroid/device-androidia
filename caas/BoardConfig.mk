@@ -721,17 +721,10 @@ BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/dbc
 BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/aafd
 BOARD_SEPOLICY_M4DEFS += module_aafd=true
 ##############################################################
-# Source: device/intel/mixins/groups/sensors/mediation/BoardConfig.mk
+# Source: device/intel/mixins/groups/sensors/native/BoardConfig.mk
 ##############################################################
-USE_SENSOR_MEDIATION_HAL := true
-
-MEDIATION_HAL_DISABLE_STATIC_SENSOR_LIST := true
-
-SOONG_CONFIG_NAMESPACES += senPlugin
-SOONG_CONFIG_senPlugin  += SENSOR_LIST
-SOONG_CONFIG_senPlugin_SENSOR_LIST := False
-
-BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/sensors/mediation
+BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/sensors/native
+KERNEL_DIFFCONFIG += $(TARGET_DEVICE_DIR)/sensors_diffconfig
 ##############################################################
 # Source: device/intel/mixins/groups/houdini/true/BoardConfig.mk
 ##############################################################
