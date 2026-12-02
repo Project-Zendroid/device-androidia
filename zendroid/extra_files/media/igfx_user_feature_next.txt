@@ -1,0 +1,5 @@
+[config]
+Enable HCP Scalability Decode=0
+Disable Media Encode Scalability=1
+
+[report]
