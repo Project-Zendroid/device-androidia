@@ -90,6 +90,5 @@ sensors: native
 bugreport: true
 mainline-mod: true
 houdini: true
-#neuralnetworks: true(vsock-remote-infer=true)
-neuralnetworks: false
-npu: false
+neuralnetworks: true
+npu: true
