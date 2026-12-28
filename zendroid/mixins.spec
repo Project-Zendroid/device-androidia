@@ -51,7 +51,7 @@ net: common
 debug-crashlogd: true
 debug-coredump: false
 lights: true
-power: true(power_throttle=true)
+power: true(power_throttle=false)
 debug-usb-config: false
 intel_prop: true
 tee: false

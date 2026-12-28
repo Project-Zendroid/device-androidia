@@ -606,7 +606,6 @@ endif
 # Source: device/intel/mixins/groups/power/true/BoardConfig.mk
 ##############################################################
 
-POWER_THROTTLE := true
 
 
 BOARD_SEPOLICY_M4DEFS += module_power=true
