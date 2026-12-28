@@ -278,7 +278,7 @@ BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(INTEL_PATH_COMMON)/bluetooth/in
 DEVICE_PACKAGE_OVERLAYS += $(INTEL_PATH_COMMON)/bluetooth/overlay-bt-pan
 BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/bluetooth/common
 ##############################################################
-# Source: device/intel/mixins/groups/audio/project-celadon/BoardConfig.mk
+# Source: device/intel/mixins/groups/audio/hp_89c3/BoardConfig.mk
 ##############################################################
 BOARD_USES_ALSA_AUDIO := true
 BOARD_USES_TINY_ALSA_AUDIO := true
@@ -348,7 +348,6 @@ BOARD_FLASHFILES += $(PRODUCT_OUT)/scripts/setup_audio_host.sh
 BOARD_FLASHFILES += $(PRODUCT_OUT)/scripts/guest_pm_control
 BOARD_FLASHFILES += $(PRODUCT_OUT)/scripts/thermald.service
 BOARD_FLASHFILES += $(PRODUCT_OUT)/scripts/rpmb_dev
-#BOARD_FLASHFILES += $(PRODUCT_OUT)/scripts/vm-manager.deb
 
 # for USB OTG WA
 BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/bxt_usb
@@ -359,9 +358,17 @@ BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/i915_async
 #add vendor property
 BOARD_SEPOLICY_DIRS += device/intel/sepolicy/vendor/
 
+#add hwid policy
+BOARD_SEPOLICY_DIRS += $(INTEL_PATH_SEPOLICY)/hw_id
+
+#add 89c3 hda properties
+BOARD_SEPOLICY_DIRS += $(TARGET_DEVICE_DIR)/hda_sepolicy
+TARGET_FS_CONFIG_GEN += $(TARGET_DEVICE_DIR)/hda_filesystem_config/config.fs
+
 TARGET_USES_HWC2 := true
 BOARD_USES_GENERIC_AUDIO := false
 
+# add 89c3 audio configurations
 DEVICE_MANIFEST_FILE := ${TARGET_DEVICE_DIR}/manifest.xml
 DEVICE_MATRIX_FILE   := ${TARGET_DEVICE_DIR}/compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE := ${TARGET_DEVICE_DIR}/framework_manifest.xml

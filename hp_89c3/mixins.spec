@@ -13,7 +13,7 @@ boot-arch: project-celadon(uefi_arch=x86_64,fastboot=efi,ignore_rsci=true,disabl
 staticlocation: true
 sepolicy: enforcing
 bluetooth: btusb(ivi=false)
-audio: project-celadon
+audio: hp_89c3(hp_hda=true)
 vendor-partition: true(partition_size=600,partition_name=vendor)
 vendor-boot: true(partition_size=16,bootconfig_enable=true)
 acpio-partition: true(partition_size=2)
@@ -27,7 +27,7 @@ allow-missing-dependencies: true
 dexpreopt: true
 pstore: false
 media: auto(enable_msdk_omx=false, add_sw_msdk=false, opensource_msdk=true, opensource_msdk_omx_il=false)
-graphics: auto(gen9+=true,vulkan=true,minigbm=true,gralloc1=true,enable_guc=false,use_vulkan=false)
+graphics: auto(gen9+=true,vulkan=true,minigbm=true,gralloc1=true,enable_guc=false,use_vulkan=false,frame_rate_override=true)
 storage: sdcard-v-usb-only(adoptablesd=false,adoptableusb=false)
 ethernet: dhcp
 camera-ext: ext-camera-only
@@ -85,7 +85,7 @@ dbc: true
 atrace: false
 firmware: true(all_firmwares=false)
 aaf: true
-suspend: never
+suspend: auto
 sensors: native
 bugreport: true
 mainline-mod: true

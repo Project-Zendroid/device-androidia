@@ -563,7 +563,7 @@ LOCAL_POST_INSTALL_CMD := $(INTEL_PATH_SEPOLICY)/tools/capchecker $(LOCAL_USER_O
 
 include $(BUILD_PHONY_PACKAGE)
 ##############################################################
-# Source: device/intel/mixins/groups/audio/project-celadon/AndroidBoard.mk
+# Source: device/intel/mixins/groups/audio/hp_89c3/AndroidBoard.mk
 ##############################################################
 pfw_rebuild_settings := true
 # Target specific audio configuration files
@@ -586,6 +586,12 @@ ENABLE_AVF ?= true
 ifeq ($(ENABLE_AVF),false)
 KERNEL_AVF_DISABLE_DIFFCONFIG = $(wildcard $(KERNEL_CONFIG_PATH)/avf_disable_diffconfig)
 KERNEL_DIFFCONFIG += $(KERNEL_AVF_DISABLE_DIFFCONFIG)
+endif
+
+ifeq ($(LOCAL_KERNEL_SRC),kernel/linux-intel-lts2024)
+KERNEL_HP_89C3_DIFFCONFIG := $(TARGET_DEVICE_DIR)/hp_89c3_diffconfig
+KERNEL_DIFFCONFIG += $(KERNEL_HP_89C3_DIFFCONFIG)
+$(KERNEL_CONFIG): $(KERNEL_HP_89C3_DIFFCONFIG)
 endif
 
 # Specify /dev/mmcblk0 size here
@@ -961,4 +967,8 @@ $(LOCAL_BUILT_MODULE): $(LOCAL_SRC)
 	$(hide) mkdir -p "$(dir $@)"
 	echo "#!/vendor/bin/sh" > $@
 	cat $(AUTO_IN) >> $@
+##############################################################
+# Source: device/intel/mixins/groups/suspend/auto/AndroidBoard.mk
+##############################################################
+AUTO_IN += $(TARGET_DEVICE_DIR)/extra_files/suspend/auto_hal.in
 # ------------------ END MIX-IN DEFINITIONS ------------------

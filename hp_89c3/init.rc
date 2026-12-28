@@ -137,78 +137,8 @@ service iprenew_bt-pan /system/bin/dhcpcd -n
     disabled
     oneshot
 ##############################################################
-# Source: device/intel/mixins/groups/audio/project-celadon/init.rc
+# Source: device/intel/mixins/groups/audio/hp_89c3/init.rc
 ##############################################################
-on post-fs && property:vendor.intel.enable.audio=legacy-hda
-    insmod /vendor/lib/modules/snd-compress.ko
-    insmod /vendor/lib/modules/snd-ctl-led.ko
-    insmod /vendor/lib/modules/snd-hda-core.ko
-    insmod /vendor/lib/modules/snd-hda-codec.ko
-    insmod /vendor/lib/modules/snd-hda-codec-generic.ko
-    insmod /vendor/lib/modules/snd-intel-dspcfg.ko dsp_driver=1
-    insmod /vendor/lib/modules/snd-hda-intel.ko
-    insmod /vendor/lib/modules/snd-hda-codec-realtek.ko
-    insmod /vendor/lib/modules/snd-hda-codec-hdmi.ko
-    insmod /vendor/lib/modules/snd-intel-sdw-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi-intel-match.ko
-    insmod /vendor/lib/modules/snd-soc-core.ko
-
-on post-fs && property:vendor.intel.enable.audio=sof-hda
-    insmod /vendor/lib/modules/snd-compress.ko
-    insmod /vendor/lib/modules/snd-ctl-led.ko
-    insmod /vendor/lib/modules/snd-hda-core.ko
-    insmod /vendor/lib/modules/snd-hda-codec.ko
-    insmod /vendor/lib/modules/snd-hda-codec-generic.ko
-    insmod /vendor/lib/modules/snd-intel-dspcfg.ko dsp_driver=3
-    insmod /vendor/lib/modules/snd-hda-intel.ko
-    insmod /vendor/lib/modules/snd-hda-codec-realtek.ko
-    insmod /vendor/lib/modules/snd-hda-codec-hdmi.ko
-    insmod /vendor/lib/modules/snd-intel-sdw-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi-intel-match.ko
-    insmod /vendor/lib/modules/snd-soc-core.ko
-    insmod /vendor/lib/modules/snd-sof-utils.ko
-    insmod /vendor/lib/modules/snd-sof-xtensa-dsp.ko
-    insmod /vendor/lib/modules/snd-sof.ko
-    insmod /vendor/lib/modules/snd-sof-pci.ko
-    insmod /vendor/lib/modules/snd-sof-acpi.ko
-    insmod /vendor/lib/modules/snd-hda-ext-core.ko
-    insmod /vendor/lib/modules/snd-sof-intel-hda.ko
-    insmod /vendor/lib/modules/snd-soc-hdac-hda.ko
-    insmod /vendor/lib/modules/snd-sof-intel-hda-common.ko
-    insmod /vendor/lib/modules/snd-soc-dmic.ko
-    insmod /vendor/lib/modules/snd-soc-hdac-hdmi.ko
-    insmod /vendor/lib/modules/snd-soc-intel-hda-dsp-common.ko
-    insmod /vendor/lib/modules/snd-soc-sst-dsp.ko
-    insmod /vendor/lib/modules/snd-soc-sst-ipc.ko
-    insmod /vendor/lib/modules/snd-sof-acpi-intel-bdw.ko
-    insmod /vendor/lib/modules/snd-sof-pci-intel-apl.ko
-    insmod /vendor/lib/modules/snd-sof-pci-intel-cnl.ko
-    insmod /vendor/lib/modules/snd-sof-pci-intel-icl.ko
-    insmod /vendor/lib/modules/snd-usb-hiface.ko
-    insmod /vendor/lib/modules/snd-soc-skl_hda_dsp.ko
-    insmod /vendor/lib/modules/snd-sof-pci-intel-tgl.ko
-
-on boot
-    insmod /vendor/lib/modules/snd.ko
-    insmod /vendor/lib/modules/snd-timer.ko
-    insmod /vendor/lib/modules/snd-pcm.ko
-    insmod /vendor/lib/modules/snd-dummy.ko
-    insmod /vendor/lib/modules/snd-compress.ko
-    insmod /vendor/lib/modules/snd-ctl-led.ko
-    insmod /vendor/lib/modules/snd-hda-core.ko
-    insmod /vendor/lib/modules/snd-hda-codec.ko
-    insmod /vendor/lib/modules/snd-hda-codec-generic.ko
-    insmod /vendor/lib/modules/snd-intel-dspcfg.ko dsp_driver=1
-    insmod /vendor/lib/modules/snd-hda-intel.ko
-    insmod /vendor/lib/modules/snd-hda-codec-realtek.ko
-    insmod /vendor/lib/modules/snd-hda-codec-hdmi.ko
-    insmod /vendor/lib/modules/snd-intel-sdw-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi.ko
-    insmod /vendor/lib/modules/snd-soc-acpi-intel-match.ko
-    insmod /vendor/lib/modules/snd-soc-core.ko
-
 
 on property:sys.boot_completed=1 && property:ro.vendor.hdmi.audio=tgl
     stop audioserver
@@ -266,6 +196,19 @@ on post-fs
 on post-fs-data
     exec - system system -- /vendor/bin/set_soc_prop.sh
     setprop ro.soc.model ${vendor.cpu.model_name}
+    setprop ro.soc.manufacturer ${vendor.cpu.manufacturer:-unknown}
+    exec - system system -- /vendor/bin/set_hw_id.sh
+
+service hp_89c3_audio_modules /vendor/bin/load_hp_hda.sh
+    class core
+    user root
+    group root
+    capabilities SYS_MODULE
+    disabled
+    oneshot
+
+on post-fs
+    exec_start hp_89c3_audio_modules
 ##############################################################
 # Source: device/intel/mixins/groups/config-partition/true/init.rc
 ##############################################################
@@ -742,9 +685,9 @@ on fs
     setprop ro.power.fixed_performance_scale_factor ${vendor.power.fixed_performance_scale_factor}
     setprop ro.media.xml_variant.codecs ${ro.vendor.media.target_variant_platform}
 ##############################################################
-# Source: device/intel/mixins/groups/suspend/never/init.rc
+# Source: device/intel/mixins/groups/suspend/auto/init.rc
 ##############################################################
-on boot
+on property:vendor.suspend=false
     write /sys/power/wake_lock nosleeptillbrooklyn
 ##############################################################
 # Source: device/intel/mixins/groups/sensors/native/init.rc
