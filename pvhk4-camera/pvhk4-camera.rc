@@ -1,0 +1,16 @@
+service vendor.pvhk4.camera-modules /vendor/bin/load_pvhk4_camera.sh
+    class core
+    user system
+    group system
+    capabilities SYS_MODULE
+    disabled
+    oneshot
+
+on post-fs
+    start vendor.pvhk4.camera-modules
+
+service vendor.camera.pvhk4 /vendor/bin/hw/vendor.pvhk4.camera-service
+    interface aidl android.hardware.camera.provider.ICameraProvider/internal/0
+    class hal
+    user cameraserver
+    group camera

@@ -1,0 +1,73 @@
+/*
+ * Copyright (C) 2026 The Zendroid Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+soong_namespace {}
+
+cc_binary {
+    name: "vendor.pvhk4.camera-service",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    init_rc: ["pvhk4-camera.rc"],
+    vintf_fragments: ["pvhk4-camera.xml"],
+    srcs: [
+        "service.cpp",
+        "Provider.cpp",
+        "CameraDevice.cpp",
+        "Characteristics.cpp",
+        "StreamPlan.cpp",
+        "CameraSession.cpp",
+        "RequestWorker.cpp",
+        "BufferCache.cpp",
+        "MediaGraph.cpp",
+        "Ipu6Capture.cpp",
+        "SensorControls.cpp",
+        "DirectPipeline.cpp",
+        "AutoControl.cpp",
+        "RawIsp.cpp",
+        "YuvWriter.cpp",
+        "JpegWriter.cpp",
+        "MetadataUtils.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.camera.provider-V3-ndk",
+        "android.hardware.camera.device-V3-ndk",
+        "android.hardware.camera.common-V1-ndk",
+        "android.hardware.camera.metadata-V3-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "android.hardware.graphics.common-V6-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcamera_metadata",
+        "libcutils",
+        "libfmq",
+        "liblog",
+        "libsync",
+        "libui",
+        "libutils",
+        "libhardware",
+        "libhidlbase",
+        "libgralloctypes",
+        "libyuv",
+        "libjpeg",
+        "libexif",
+    ],
+    static_libs: [
+        "android.hardware.camera.common-helper",
+        "libaidlcommonsupport",
+    ],
+}
