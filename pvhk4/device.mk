@@ -582,26 +582,22 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/android.hardware.ethernet.xml:vendor/etc/permissions/android.hardware.ethernet.xml
 ##############################################################
-# Source: device/intel/mixins/groups/camera-ext/ext-camera-only/product.mk
+# Source: device/intel/mixins/groups/camera-ext/pvhk4-ipu6/product.mk
 ##############################################################
-# Camera: Device-specific configuration files. Supports only External USB camera, no CSI support
+# PVHK4 internal IPU6 cameras plus the existing USB external provider.
+PRODUCT_SOONG_NAMESPACES += device/intel/project-celadon/pvhk4-camera
+PRODUCT_PACKAGES += android.hardware.camera.provider-V1-external-service \
+                    vendor.pvhk4.camera-service \
+                    toolbox_vendor
+
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.camera.autofocus.xml:vendor/etc/permissions/android.hardware.camera.autofocus.xml \
-    frameworks/native/data/etc/android.hardware.camera.external.xml:vendor/etc/permissions/android.hardware.camera.external.xml \
-    $(LOCAL_PATH)/extra_files/camera-ext/external_camera_config.xml:vendor/etc/external_camera_config.xml
-    $(LOCAL_PATH)/extra_files/camera-ext/media_profiles_V1_0.xml:vendor/etc/media_profiles_V1_0.xml
+    $(LOCAL_PATH)/extra_files/camera-ext/load_pvhk4_camera.sh:$(TARGET_COPY_OUT_VENDOR)/bin/load_pvhk4_camera.sh \
+    $(LOCAL_PATH)/extra_files/camera-ext/external_camera_config.xml:vendor/etc/external_camera_config.xml \
+    frameworks/native/data/etc/android.hardware.camera.external.xml:vendor/etc/permissions/android.hardware.camera.external.xml
 
-# External camera service
-PRODUCT_PACKAGES += android.hardware.camera.provider-V1-external-service
-
-# Only include test apps in eng or userdebug builds.
-#PRODUCT_PACKAGES_DEBUG += TestingCamera
-
-# MultiCameraApp is an Intel bring-up/test application. Do not ship it on
-# pvhk4; other products using this camera mixin keep it.
-ifneq ($(TARGET_PRODUCT),pvhk4)
-PRODUCT_PACKAGES += MultiCameraApp
-endif
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.camera.xml:vendor/etc/permissions/android.hardware.camera.xml \
+    frameworks/native/data/etc/android.hardware.camera.front.xml:vendor/etc/permissions/android.hardware.camera.front.xml
 ##############################################################
 # Source: device/intel/mixins/groups/rfkill/true/product.mk
 ##############################################################
