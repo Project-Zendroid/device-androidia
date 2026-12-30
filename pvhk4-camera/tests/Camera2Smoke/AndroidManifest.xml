@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.zendroid.pvhk4.camera2smoke">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <application android:label="PVHK4 Camera2 Smoke" android:testOnly="true">
+        <activity android:name=".PreviewActivity" android:exported="false" />
+    </application>
+    <instrumentation android:name=".Camera2Smoke"
+        android:targetPackage="org.zendroid.pvhk4.camera2smoke" />
+</manifest>
