@@ -243,6 +243,20 @@ else
 BOARD_KERNEL_CMDLINE += androidboot.hardware=$(TARGET_DEVICE)
 endif
 
+# Preserve the kernel console across warm reboots, including failures before
+# Android mounts /data. reserve_mem avoids a board-specific physical address.
+# Retention requires firmware to preserve RAM and Linux to reuse the region.
+# KMSG_DUMP_SHUTDOWN (4) also captures init-triggered reboots.
+ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
+BOARD_KERNEL_CMDLINE += \
+        reserve_mem=2M:2M:zendroid_ramoops \
+        pstore.backend=ramoops pstore.kmsg_bytes=131072 \
+        ramoops.mem_name=zendroid_ramoops \
+        ramoops.console_size=1048576 ramoops.record_size=262144 \
+        ramoops.pmsg_size=0 ramoops.ftrace_size=0 \
+        ramoops.max_reason=4
+endif
+
 
 BOARD_KERNEL_CMDLINE += \
        intel_pstate=passive
