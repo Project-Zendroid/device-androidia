@@ -628,16 +628,6 @@ on early-boot
     # tracefs is mounted after 1st access to it
     chmod 0755 /sys/kernel/debug/tracing
 ##############################################################
-# Source: device/intel/mixins/groups/disk-encryption/true/init.rc
-##############################################################
-# This _should_ be the very last thing that happens in
-# the device's 'on post-fs-data' sections.  Since we compose
-# init scripts from various snippets with mixins, we need to
-# ensure this is included last in the mixin-update by listing
-# disk-encryption as LAST in the mixin spec file.
-on post-fs-data
-    setprop vold.post_fs_data_done 1
-##############################################################
 # Source: device/intel/mixins/groups/telephony/false/init.rc
 ##############################################################
 on boot

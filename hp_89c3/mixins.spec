@@ -56,7 +56,7 @@ debug-usb-config: false
 intel_prop: true
 tee: false
 memtrack: true
-tpm: true
+tpm: false
 avx: auto
 health: hal(ivi=false)
 slot-ab: true

@@ -74,7 +74,7 @@ treble: true
 swap: zram_auto(size=1073741824,swappiness=true,hardware=gordon_peak,disk_based_swap=true)
 art-config: true
 debugfs: true
-disk-encryption: true
+disk-encryption: false
 factory-scripts: true
 filesystem_config: common
 telephony: false
